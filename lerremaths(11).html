@@ -1,0 +1,1711 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LerreMaths</title>
+    <style>
+      :root {
+        --txt: #1e293b;
+        --bg: #f1f5f9;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        color: var(--txt);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+      header.site {
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+        padding: 48px 24px 40px;
+        text-align: center;
+        background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+      }
+      header.site .motifs {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.14;
+        pointer-events: none;
+      }
+      header.site .contenu { position: relative; z-index: 1; }
+      header.site h1 { margin: 0; font-size: 2.3rem; letter-spacing: 0.5px; }
+      header.site h1 .sigma {
+        display: inline-block;
+        background: rgba(255,255,255,0.18);
+        border-radius: 12px;
+        padding: 2px 14px;
+        margin-right: 10px;
+        font-family: Georgia, serif;
+        font-style: italic;
+      }
+      header.site p { margin: 10px 0 0; opacity: 0.92; }
+      .recherche {
+        background: linear-gradient(180deg, #0f172a, #1e293b);
+        padding: 22px 20px 26px;
+        text-align: center;
+        box-shadow: inset 0 6px 14px rgba(0,0,0,0.25);
+      }
+      .boite-recherche {
+        position: relative;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .boite-recherche svg.loupe {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+      .recherche input {
+        width: 100%;
+        padding: 15px 22px 15px 50px;
+        border-radius: 999px;
+        border: 2px solid rgba(167,139,250,0.35);
+        font: inherit;
+        font-size: 1rem;
+        outline: none;
+        background: rgba(255,255,255,0.96);
+        color: #1e293b;
+        box-shadow: 0 10px 26px rgba(0,0,0,0.35), 0 0 0 0 rgba(124,58,237,0);
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .recherche input::placeholder { color: #94a3b8; }
+      .recherche input:focus {
+        border-color: #a78bfa;
+        box-shadow: 0 10px 26px rgba(0,0,0,0.35), 0 0 0 4px rgba(167,139,250,0.22);
+      }
+      .recherche .hint {
+        margin-top: 10px;
+        font-size: 0.8rem;
+        color: #64748b;
+        letter-spacing: 0.3px;
+      }
+      .recherche .hint b { color: #94a3b8; font-weight: 600; }
+      .resultats {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: left;
+        display: none;
+      }
+      .resultats.visible { display: block; }
+      .resultat {
+        background: #fff;
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-top: 10px;
+        box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+      }
+      .resultat h4 { margin: 0 0 6px; color: #1e3a8a; font-size: 1.05rem; }
+      .resultat .etym { color: #7c3aed; font-size: 0.85rem; font-style: italic; margin: 0 0 6px; }
+      .resultat p { margin: 0 0 4px; font-size: 0.93rem; }
+      .resultat .servir { color: #475569; }
+      .resultat .servir strong { color: #1e293b; }
+      .aucun { color: #94a3b8; text-align: center; margin-top: 12px; font-style: italic; }
+      nav.top {
+        background: #fff;
+        padding: 12px 8px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(15,23,42,0.08);
+      }
+      nav.top a {
+        display: inline-block;
+        margin: 4px 5px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: #fff;
+      }
+      nav.top a.m0 { background: #2563eb; }
+      nav.top a.m1 { background: #7c3aed; }
+      nav.top a.m2 { background: #059669; }
+      nav.top a.m3 { background: #d97706; }
+      nav.top a.home { background: #1e293b; }
+      main { max-width: 900px; margin: 0 auto; padding: 26px 18px 60px; }
+      .acc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+      }
+      .acc-card {
+        display: block;
+        text-decoration: none;
+        color: #fff;
+        border-radius: 18px;
+        padding: 24px 20px;
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .acc-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(15,23,42,0.2); }
+      .acc-card .emoji { font-size: 2rem; }
+      .acc-card h3 { margin: 8px 0 6px; font-size: 1.15rem; }
+      .acc-card p { margin: 0; opacity: 0.92; font-size: 0.88rem; }
+      .c0 { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+      .c1 { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+      .c2 { background: linear-gradient(135deg, #047857, #34d399); }
+      .c3 { background: linear-gradient(135deg, #b45309, #fbbf24); }
+      .welcome {
+        background: #fff;
+        border-radius: 16px;
+        padding: 22px 26px;
+        margin-bottom: 22px;
+        box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+      }
+      .welcome h2 { margin: 0 0 8px; color: #1e3a8a; }
+      .miniia {
+        background: #fff;
+        border: 2px solid #c7d2fe;
+        border-radius: 18px;
+        padding: 22px 26px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 14px rgba(37,99,235,0.1);
+      }
+      .miniia h3 { margin: 0 0 4px; color: #1e3a8a; }
+      .miniia .sous-titre-ia { margin: 0 0 14px; font-size: 0.9rem; color: #64748b; }
+      .ia-chapitres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .ia-chapitres button {
+        border: 1.5px solid #cbd5e1;
+        background: #f8fafc;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #334155;
+        cursor: pointer;
+      }
+      .ia-chapitres button.actif { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+      .ia-form { display: flex; gap: 10px; flex-wrap: wrap; }
+      .ia-form input {
+        flex: 1 1 320px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        border: 2px solid #e2e8f0;
+        font: inherit;
+        font-size: 0.98rem;
+        outline: none;
+      }
+      .ia-form input:focus { border-color: #7c3aed; }
+      .ia-form button {
+        border: none;
+        background: #2563eb;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        padding: 12px 22px;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+      .ia-form button:hover { background: #1e3a8a; }
+      .ia-exemples { margin: 12px 0 0; font-size: 0.85rem; color: #64748b; }
+      .ia-exemples code {
+        background: #eef2ff;
+        color: #2563eb;
+        border-radius: 6px;
+        padding: 2px 8px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.85rem;
+      }
+      .ia-reponse {
+        display: none;
+        margin-top: 16px;
+        background: #f0fdf4;
+        border: 1.5px solid #86efac;
+        border-radius: 12px;
+        padding: 14px 18px;
+      }
+      .ia-reponse.visible { display: block; }
+      .ia-reponse.erreur { background: #fef2f2; border-color: #fca5a5; }
+      .ia-reponse .r-titre { font-weight: 800; color: #166534; margin: 0 0 6px; }
+      .ia-reponse.erreur .r-titre { color: #991b1b; }
+      .ia-reponse .r-etape { margin: 4px 0; font-size: 0.95rem; }
+      .ia-reponse .r-etape b { color: #1e293b; }
+      .ia-reponse .r-resultat {
+        margin: 10px 0 0;
+        font-family: Georgia, serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #166534;
+      }
+      .histoire {
+        background: linear-gradient(135deg, #1e3a8a, #7c3aed);
+        color: #fff;
+        border-radius: 18px;
+        padding: 26px 28px;
+        margin-bottom: 22px;
+        box-shadow: 0 6px 18px rgba(30,58,138,0.3);
+        position: relative;
+        overflow: hidden;
+      }
+      .histoire::after {
+        content: "∫";
+        position: absolute;
+        right: 18px;
+        bottom: -30px;
+        font-size: 8rem;
+        font-family: Georgia, serif;
+        opacity: 0.12;
+      }
+      .histoire .etiquette {
+        display: inline-block;
+        background: rgba(255,255,255,0.2);
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        margin-bottom: 12px;
+      }
+      .histoire h3 { margin: 0 0 10px; font-size: 1.3rem; }
+      .histoire p { margin: 0; line-height: 1.65; opacity: 0.95; }
+      .histoire .date { font-size: 0.8rem; opacity: 0.75; margin-top: 12px; font-style: italic; }
+      .page { display: block; }
+      .page:not(:target):not(#accueil) { display: none; }
+      body:has(.page:target:not(#accueil)) #accueil { display: none; }
+      .domain-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 6px 0 20px;
+      }
+      .domain-head .dot {
+        width: 54px; height: 54px;
+        border-radius: 15px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.7rem;
+        flex-shrink: 0;
+      }
+      .domain-head h2 { margin: 0; font-size: 1.55rem; }
+      .retour {
+        display: inline-block;
+        margin-bottom: 14px;
+        color: #2563eb;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .sub-titre {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 30px 0 12px;
+        font-size: 1.15rem;
+      }
+      .badge {
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+      }
+      .card h4 {
+        margin: 0 0 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .page[data-c="0"] .card h4 { color: #2563eb; }
+      .page[data-c="1"] .card h4 { color: #7c3aed; }
+      .page[data-c="2"] .card h4 { color: #047857; }
+      .page[data-c="3"] .card h4 { color: #b45309; }
+      .badge.b0 { background: #2563eb; }
+      .badge.b1 { background: #7c3aed; }
+      .badge.b2 { background: #047857; }
+      .badge.b3 { background: #b45309; }
+      ul.defs, ul.props { margin: 0; padding-left: 20px; }
+      ul.defs li, ul.props li { margin-bottom: 8px; }
+      .formule {
+        background: #eef2ff;
+        border-left: 4px solid #2563eb;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-family: Georgia, serif;
+        font-size: 1.03rem;
+        margin: 12px 0 2px;
+      }
+      .page[data-c="1"] .formule { border-color: #7c3aed; background: #f5f3ff; }
+      .page[data-c="2"] .formule { border-color: #047857; background: #ecfdf5; }
+      .page[data-c="3"] .formule { border-color: #d97706; background: #fffbeb; }
+      .ex { color: #64748b; font-style: italic; font-size: 0.9rem; margin: 3px 0 0; }
+      .courbes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+        margin-top: 10px;
+      }
+      .courbe {
+        text-align: center;
+        background: #fafafa;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 10px 8px 12px;
+      }
+      .courbe svg { display: block; margin: 0 auto; }
+      .courbe figcaption { font-size: 0.85rem; font-weight: 700; color: #475569; margin-top: 6px; }
+      .courbe figcaption small { display: block; font-weight: 400; color: #94a3b8; font-style: italic; }
+      footer { text-align: center; color: #64748b; padding: 24px; font-size: 0.85rem; }
+      .quiz-block {
+        background: #fff;
+        border: 2px dashed #94a3b8;
+        border-radius: 16px;
+        padding: 20px 24px;
+        margin-top: 34px;
+      }
+      .quiz-block h3 { margin: 0 0 6px; color: #1e3a8a; }
+      .quiz-niveaux {
+        display: inline-flex;
+        gap: 6px;
+        background: #eef2ff;
+        padding: 6px 8px;
+        border-radius: 999px;
+        margin: 4px 0 8px;
+      }
+      .quiz-niveaux button {
+        border: 2px solid transparent;
+        background: transparent;
+        color: #1e3a8a;
+        font: inherit;
+        font-weight: 700;
+        font-size: 0.85rem;
+        padding: 6px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .quiz-niveaux button:hover { background: #dbeafe; }
+      .quiz-niveaux button.actif { background: #1e3a8a; color: #fff; }
+      .quiz-q { font-weight: 700; margin: 18px 0 8px; }
+      .quiz-rep {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 6px 0;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1.5px solid #e2e8f0;
+        background: #f8fafc;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.95rem;
+      }
+      .quiz-rep:hover { border-color: #2563eb; }
+      .quiz-rep.ok { background: #dcfce7; border-color: #22c55e; }
+      .quiz-rep.ko { background: #fee2e2; border-color: #ef4444; }
+      .quiz-rep:disabled { cursor: default; }
+      .detail {
+        color: #94a3b8;
+        font-size: 0.87rem;
+        font-style: italic;
+        margin: 4px 0 0 10px;
+      }
+      .quiz-score { font-weight: 800; margin-top: 16px; color: #1e3a8a; }
+      .quiz-btn {
+        margin-top: 14px;
+        margin-right: 8px;
+        border: none;
+        background: #1e3a8a;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        padding: 10px 20px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .quiz-btn:hover { background: #2563eb; }
+      @media (max-width: 560px) {
+        .acc-grid { grid-template-columns: 1fr; }
+        header.site h1 { font-size: 1.7rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <svg class="motifs" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="maths" width="120" height="120" patternUnits="userSpaceOnUse">
+            <text x="8"   y="28"  font-size="26" font-family="Georgia, serif" fill="#ffffff">π</text>
+            <text x="58"  y="24"  font-size="22" font-family="Georgia, serif" fill="#ffffff">√x</text>
+            <text x="96"  y="40"  font-size="20" font-family="Georgia, serif" fill="#ffffff">Σ</text>
+            <text x="20"  y="66"  font-size="20" font-family="Georgia, serif" fill="#ffffff">÷</text>
+            <text x="62"  y="70"  font-size="22" font-family="Georgia, serif" fill="#ffffff">a²</text>
+            <text x="100" y="70"  font-size="20" font-family="Georgia, serif" fill="#ffffff">∞</text>
+            <text x="10"  y="104" font-size="20" font-family="Georgia, serif" fill="#ffffff">∫</text>
+            <text x="52"  y="106" font-size="18" font-family="Georgia, serif" fill="#ffffff">≠</text>
+            <text x="92"  y="106" font-size="20" font-family="Georgia, serif" fill="#ffffff">%</text>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#maths)"/>
+      </svg>
+      <div class="contenu">
+        <h1><span class="sigma">Σ</span>LerreMaths</h1>
+        <p>Tout le programme de seconde : explications, définitions et propriétés, domaine par domaine.</p>
+      </div>
+    </header>
+    <div class="recherche">
+      <div class="boite-recherche">
+        <svg class="loupe" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="#7c3aed" stroke-width="2"/>
+          <line x1="12.8" y1="12.8" x2="18" y2="18" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="champ-recherche" placeholder="mots clés de mathématiques" autocomplete="off" />
+      </div>
+      <p class="hint">Plus de <b>110 mots</b> : définition, étymologie et utilité. Exemples : <b>hypoténuse</b>, <b>moyenne</b>, <b>antécédent</b>, <b>vecteur</b>…</p>
+      <div class="resultats" id="resultats"></div>
+    </div>
+    <nav class="top">
+      <a class="home" href="#accueil">🏠 Accueil</a>
+      <a class="m0" href="#nombres">🔢 Nombres et calculs</a>
+      <a class="m1" href="#fonctions">📈 Fonctions</a>
+      <a class="m2" href="#geometrie">📐 Géométrie</a>
+      <a class="m3" href="#stats">📊 Statistiques et probabilités</a>
+    </nav>
+    <main>
+
+      <section class="page" id="accueil">
+        <div class="welcome">
+          <h2>Bienvenue sur LerreMaths 👋</h2>
+          Choisis un domaine ci-dessous. Chaque sous-partie suit la même logique : une <strong>explication</strong> pour comprendre, les <strong>définitions à connaître</strong>, puis les <strong>propriétés</strong> avec des exemples de calculs. En bas de chaque domaine, un <strong>quiz</strong> t'attend, avec 3 niveaux de difficulté au choix en haut de la page !
+        </div>
+        <div class="histoire" id="histoire-du-jour"></div>
+        <div class="acc-grid">
+          <a class="acc-card c0" href="#nombres">
+            <span class="emoji">🔢</span><h3>Nombres et calculs</h3>
+            <p>Ensembles de nombres • Calcul littéral • Puissances et racines carrées • Équations et inéquations</p>
+          </a>
+          <a class="acc-card c1" href="#fonctions">
+            <span class="emoji">📈</span><h3>Fonctions</h3>
+            <p>Notion de fonction • Fonctions de référence (avec graphiques !) • Lectures graphiques</p>
+          </a>
+          <a class="acc-card c2" href="#geometrie">
+            <span class="emoji">📐</span><h3>Géométrie</h3>
+            <p>Vecteurs et translation • Repères et coordonnées • Trigonométrie et Pythagore</p>
+          </a>
+          <a class="acc-card c3" href="#stats">
+            <span class="emoji">📊</span><h3>Statistiques et probabilités</h3>
+            <p>Statistiques descriptives (avec graphiques !) • Probabilités • Échantillonnage et fluctuation</p>
+          </a>
+        </div>
+        <div class="miniia">
+          <h3>🤖 Humble IA — pose ta question !</h3>
+          <p class="sous-titre-ia">Choisis d'abord un chapitre pour guider la réponse, puis tape ton calcul. Humble IA développe, factorise, résout équations et inéquations, évalue des fonctions et calcule puissances et racines carrées.</p>
+          <div class="ia-chapitres" id="ia-chapitres">
+            <button data-ch="calcul" class="actif">🔢 Nombres et calculs</button>
+            <button data-ch="fonctions">📈 Fonctions</button>
+            <button data-ch="geometrie">📐 Géométrie</button>
+            <button data-ch="stats">📊 Statistiques et probabilités</button>
+          </div>
+          <div class="ia-form">
+            <input type="text" id="ia-question" placeholder="Ex : résoudre 2x - 6 = 0" autocomplete="off" />
+            <button id="ia-bouton">Résoudre ✨</button>
+          </div>
+          <p class="ia-exemples">Exemples : <code>Résoudre 3x + 5 = x - 3</code> <code>Développer (x + 2)(x + 3)</code> <code>Factoriser 5x² - 10x</code> <code>-2x + 4 &lt; 6</code> <code>f(x) = 2x + 3, calcule f(5)</code> <code>√3 × √12</code> <code>2⁵ × 2³</code></p>
+          <div class="ia-reponse" id="ia-reponse"></div>
+        </div>
+      </section>
+        <a class="retour" href="#accueil">← Retour aux domaines</a>
+        <div class="domain-head">
+          <div class="dot c0">🔢</div>
+          <h2>Nombres et calculs</h2>
+        </div>
+
+        <div class="sub-titre"><span class="badge b0">1. Ensembles de nombres</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Les nombres sont organisés en ensembles emboîtés : on part des entiers naturels pour compter, puis on ajoute les négatifs, les fractions et enfin tous les nombres de la droite graduée. Savoir dans quel ensemble se trouve un nombre permet de choisir les bonnes techniques de calcul et de comprendre quelles solutions une équation peut admettre.
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Entier naturel (ℕ)</strong> : un nombre entier positif ou nul : 0, 1, 2, 3…</li>
+            <li><strong>Entier relatif (ℤ)</strong> : un entier positif ou négatif : −3, −1, 0, 4…</li>
+            <li><strong>Nombre rationnel (ℚ)</strong> : un nombre qui peut s'écrire comme un quotient d'entiers : 1/2, −7/4, 0,25…</li>
+            <li><strong>Nombre réel (ℝ)</strong> : tout nombre de la droite graduée, y compris les irrationnels comme √2 ou π</li>
+            <li><strong>Nombre irrationnel</strong> : un réel qui ne peut pas s'écrire comme une fraction : √2, π…</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ : chaque ensemble est contenu dans le suivant.</div>
+          <div class="formule">Tout nombre décimal est rationnel.</div>
+          <p class="ex">Exemple : 0,7 = 7/10.</p>
+          <div class="formule">√2 n'est pas rationnel : il n'existe aucune fraction égale à √2.</div>
+        </div>
+
+        <div class="sub-titre"><span class="badge b0">2. Calcul littéral</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Le calcul littéral consiste à manipuler des expressions contenant des lettres. Trois gestes fondamentaux : développer (transformer un produit en somme), réduire (regrouper les termes semblables) et factoriser (transformer une somme en produit). Ces techniques servent partout : résoudre des équations, étudier des fonctions, démontrer.
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Développer</strong> : transformer un produit en somme, avec la distributivité</li>
+            <li><strong>Réduire</strong> : regrouper les termes de même nature (les x avec les x, les nombres avec les nombres)</li>
+            <li><strong>Factoriser</strong> : écrire une somme sous forme d'un produit en repérant un facteur commun</li>
+            <li><strong>Terme</strong> : chaque « morceau » d'une somme : dans 3x² + 5x − 7, les termes sont 3x², 5x et −7</li>
+            <li><strong>Facteur</strong> : chaque nombre multiplié dans un produit</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">Distributivité : k(a + b) = ka + kb</div>
+          <p class="ex">Exemple : 3(x + 5) = 3x + 15.</p>
+          <div class="formule">Double distributivité : (a + b)(c + d) = ac + ad + bc + bd</div>
+          <p class="ex">Exemple : (x + 2)(x + 3) = x² + 5x + 6.</p>
+          <div class="formule">Factorisation : ka + kb = k(a + b)</div>
+          <p class="ex">Exemple : 5x² − 10x = 5x(x − 2).</p>
+        </div>
+
+        <div class="sub-titre"><span class="badge b0">3. Puissances et racines carrées</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Les puissances permettent d'écrire de façon compacte la multiplication répétée d'un même nombre, et les racines carrées sont l'opération inverse du carré. Leurs règles de calcul doivent être parfaitement connues : elles sont utilisées dans presque tous les chapitres de l'année, de la géométrie aux fonctions.
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Puissance</strong> : aⁿ = a × a × … × a (n facteurs), pour n entier positif</li>
+            <li><strong>Racine carrée</strong> : √a est le nombre positif dont le carré vaut a : (√a)² = a</li>
+            <li><strong>Carré parfait</strong> : un carré dont la racine est un entier : √49 = 7 car 7² = 49</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">aᵐ × aⁿ = aᵐ⁺ⁿ</div>
+          <p class="ex">Exemple : 2³ × 2⁵ = 2⁸.</p>
+          <div class="formule">aᵐ / aⁿ = aᵐ⁻ⁿ</div>
+          <p class="ex">Exemple : 10⁶ / 10⁴ = 10².</p>
+          <div class="formule">(aᵐ)ⁿ = aᵐˣⁿ</div>
+          <p class="ex">Exemple : (3²)⁴ = 3⁸.</p>
+          <div class="formule">a⁰ = 1 et a⁻ⁿ = 1/aⁿ</div>
+          <p class="ex">Exemple : 10⁻³ = 0,001.</p>
+          <div class="formule">√a × √b = √(ab)</div>
+          <p class="ex">Exemple : √3 × √12 = √36 = 6.</p>
+          <div class="formule">√(a/b) = √a / √b</div>
+          <p class="ex">Exemple : √50 / √2 = √25 = 5.</p>
+          <div class="formule">Simplifier une racine : √18 = √(9 × 2) = 3√2</div>
+        </div>
+
+        <div class="sub-titre"><span class="badge b0">4. Équations et inéquations</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Résoudre une équation, c'est trouver toutes les valeurs de l'inconnue qui rendent l'égalité vraie. La règle d'or : on transforme l'équation sans changer ses solutions, en opérant pareil des deux côtés. Pour les inéquations, une seule vigilance : multiplier ou diviser par un nombre négatif change le sens de l'inégalité.
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Solution</strong> : une valeur de l'inconnue qui rend l'égalité (ou l'inégalité) vraie</li>
+            <li><strong>Équation produit nul</strong> : une équation de la forme A × B = 0</li>
+            <li><strong>Inéquation</strong> : une inégalité contenant une inconnue ; son ensemble de solutions est souvent un intervalle</li>
+            <li><strong>Intervalle</strong> : un ensemble de nombres réels compris entre deux bornes : [2 ; 5[ ou ]−∞ ; 3]</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">ax + b = 0 a pour unique solution x = −b/a</div>
+          <p class="ex">Exemple : 2x − 6 = 0 donc x = 3.</p>
+          <div class="formule">Produit nul : A × B = 0 équivaut à A = 0 ou B = 0</div>
+          <p class="ex">Exemple : (x − 4)(3x + 1) = 0 donc x = 4 ou x = −1/3.</p>
+          <div class="formule">Une équation peut avoir 0, 1 ou plusieurs solutions.</div>
+          <div class="formule">Multiplier ou diviser une inéquation par un négatif change le sens</div>
+          <p class="ex">Exemple : −2x + 4 &lt; 6 donc −2x &lt; 2 donc x &gt; −1.</p>
+          <div class="formule">x &gt; 3 se traduit par l'intervalle ]3 ; +∞[.</div>
+        </div>
+        <div class="quiz-block" id="quiz-nombres"></div>
+      </section>
+
+      <section class="page" id="fonctions" data-c="1">
+        <a class="retour" href="#accueil">← Retour aux domaines</a>
+        <div class="domain-head">
+          <div class="dot c1">📈</div>
+          <h2>Fonctions</h2>
+        </div>
+
+        <div class="sub-titre"><span class="badge b1">1. Notion de fonction</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Une fonction est une machine : on lui donne un nombre de départ, elle en fabrique un seul nombre d'image. C'est l'outil central pour décrire comment une quantité dépend d'une autre : le prix selon la quantité, la hauteur d'un projectile selon le temps… On la représente souvent par une courbe dans un repère.
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Fonction f</strong> : un processus qui associe à chaque nombre x de son ensemble de définition un unique nombre noté f(x)</li>
+            <li><strong>Image</strong> : f(x) est l'image de x ; un nombre a une seule image</li>
+            <li><strong>Antécédent</strong> : un nombre x dont l'image est f(x) ; un nombre peut avoir plusieurs antécédents</li>
+            <li><strong>Ensemble de définition</strong> : l'ensemble des valeurs de x pour lesquelles f(x) existe</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">Notation : f : x ⟼ f(x)</div>
+          <p class="ex">Exemple : si f(x) = 2x + 3, alors f(5) = 13.</p>
+          <div class="formule">Chercher un antécédent de a, c'est résoudre f(x) = a</div>
+          <p class="ex">Exemple : antécédents de 0 par f(x) = 2x + 3 : on résout 2x + 3 = 0, donc x = −3/2.</p>
+          <div class="formule">Sur la courbe, les antécédents de a se lisent sur l'axe des abscisses, là où la courbe coupe la droite y = a.</div>
+        </div>
+
+        <div class="sub-titre"><span class="badge b1">2. Fonctions de référence</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Certaines fonctions servent de modèles : la fonction carré, la fonction inverse, la fonction racine carrée et les fonctions affines. Connaître leurs courbes et leurs variations par cœur permet de deviner rapidement le comportement de fonctions plus compliquées. Voici les quatre courbes à reconnaître au premier coup d'œil :
+        </div>
+        <div class="card">
+          <h4>🖼️ Les 4 courbes à connaître</h4>
+          <div class="courbes">
+            <figure class="courbe">
+              <svg width="150" height="130" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+                <line x1="75" y1="8" x2="75" y2="122" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="8" y1="70" x2="142" y2="70" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="25" y1="112" x2="125" y2="28" stroke="#7c3aed" stroke-width="2.5"/>
+                <text x="128" y="84" font-size="10" fill="#64748b">x</text>
+                <text x="82" y="16" font-size="10" fill="#64748b">y</text>
+              </svg>
+              <figcaption>Droite<small>f(x) = 2x + 1, toujours croissante ici</small></figcaption>
+            </figure>
+            <figure class="courbe">
+              <svg width="150" height="130" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+                <line x1="75" y1="8" x2="75" y2="122" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="8" y1="110" x2="142" y2="110" stroke="#cbd5e1" stroke-width="1.5"/>
+                <path d="M 20 15 Q 75 205 130 15" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+                <text x="128" y="124" font-size="10" fill="#64748b">x</text>
+              </svg>
+              <figcaption>Parabole<small>f(x) = x², symétrique, minimum en 0</small></figcaption>
+            </figure>
+            <figure class="courbe">
+              <svg width="150" height="130" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+                <line x1="75" y1="8" x2="75" y2="122" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="8" y1="65" x2="142" y2="65" stroke="#cbd5e1" stroke-width="1.5"/>
+                <path d="M 12 14 C 50 30 62 52 65 62" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+                <path d="M 85 116 C 95 98 108 78 138 68" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+                <text x="128" y="79" font-size="10" fill="#64748b">x</text>
+                <text x="82" y="16" font-size="10" fill="#64748b">y</text>
+              </svg>
+              <figcaption>Hyperbole<small>f(x) = 1/x, jamais sur les axes</small></figcaption>
+            </figure>
+            <figure class="courbe">
+              <svg width="150" height="130" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+                <line x1="20" y1="8" x2="20" y2="122" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="8" y1="112" x2="142" y2="112" stroke="#cbd5e1" stroke-width="1.5"/>
+                <path d="M 20 112 C 45 105 80 70 135 14" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+                <circle cx="20" cy="112" r="3" fill="#7c3aed"/>
+                <text x="128" y="126" font-size="10" fill="#64748b">x</text>
+              </svg>
+              <figcaption>Racine carrée<small>f(x) = √x, démarre en 0, monte lentement</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Fonction affine</strong> : f(x) = ax + b ; sa courbe est une droite</li>
+            <li><strong>Fonction carré</strong> : f(x) = x² ; sa courbe est une parabole</li>
+            <li><strong>Fonction inverse</strong> : f(x) = 1/x ; sa courbe est une hyperbole</li>
+            <li><strong>Fonction racine carrée</strong> : f(x) = √x, définie seulement pour x ≥ 0</li>
+            <li><strong>Fonction croissante</strong> : quand x augmente, f(x) augmente</li>
+            <li><strong>Fonction décroissante</strong> : quand x augmente, f(x) diminue</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">f(x) = ax + b : a est le coefficient directeur, b l'ordonnée à l'origine</div>
+          <p class="ex">Exemple : f(x) = 2x + 3 est croissante ; f(x) = −x + 1 est décroissante.</p>
+          <div class="formule">Fonction carré : décroissante sur ]−∞ ; 0], croissante sur [0 ; +∞[, courbe symétrique par rapport à l'axe des ordonnées</div>
+          <div class="formule">Fonction inverse : décroissante sur ]0 ; +∞[ et sur ]−∞ ; 0[</div>
+          <p class="ex">Exemple : f(2) = 0,5 et f(−2) = −0,5.</p>
+          <div class="formule">Fonction racine carrée : croissante sur [0 ; +∞[</div>
+          <p class="ex">Exemple : f(4) = 2, f(9) = 3.</p>
+        </div>
+
+        <div class="sub-titre"><span class="badge b1">3. Lectures graphiques</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Une grande partie du chapitre fonctions se traite sur la courbe : savoir lire image, antécédents, maximum, minimum et sens de variation. Bien distinguer les axes est essentiel : les images se lisent sur l'axe vertical, les antécédents sur l'axe horizontal.
+        </div>
+        <div class="card">
+          <h4>🖼️ Lire une courbe : un exemple guidé</h4>
+          <div class="courbes">
+            <figure class="courbe">
+              <svg width="220" height="170" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+                <line x1="30" y1="10" x2="30" y2="150" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="30" y1="130" x2="210" y2="130" stroke="#cbd5e1" stroke-width="1.5"/>
+                <path d="M 30 130 C 70 30 120 30 160 90 C 172 110 185 120 200 124" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+                <line x1="90" y1="130" x2="90" y2="38" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <line x1="30" y1="38" x2="90" y2="38" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="90" cy="38" r="4" fill="#f59e0b"/>
+                <line x1="30" y1="20" x2="150" y2="20" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="55" cy="20" r="4" fill="#22c55e"/>
+                <circle cx="140" cy="20" r="4" fill="#22c55e"/>
+                <text x="4" y="42" font-size="10" fill="#b45309">f(2)=3</text>
+                <text x="4" y="16" font-size="10" fill="#16a34a">y=2 : 2 antécédents</text>
+                <text x="196" y="144" font-size="10" fill="#64748b">x</text>
+                <text x="12" y="14" font-size="10" fill="#64748b">y</text>
+              </svg>
+              <figcaption>Image et antécédents<small>en orange : l'image de 2 ; en vert : les antécédents de 2</small></figcaption>
+            </figure>
+            <figure class="courbe">
+              <svg width="220" height="170" viewBox="0 0 220 170" xmlns="http://www.w3.org/2000/svg">
+                <line x1="30" y1="10" x2="30" y2="150" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="30" y1="130" x2="210" y2="130" stroke="#cbd5e1" stroke-width="1.5"/>
+                <path d="M 30 20 C 80 120 130 120 200 50" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+                <circle cx="80" cy="121" r="4" fill="#ef4444"/>
+                <circle cx="30" cy="20" r="4" fill="#22c55e"/>
+                <text x="60" y="145" font-size="10" fill="#ef4444">minimum</text>
+                <text x="36" y="24" font-size="10" fill="#16a34a">maximum</text>
+                <text x="196" y="144" font-size="10" fill="#64748b">x</text>
+                <text x="12" y="14" font-size="10" fill="#64748b">y</text>
+              </svg>
+              <figcaption>Maximum et minimum<small>la courbe monte puis descend : le creux est le minimum</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Maximum</strong> : la plus grande valeur atteinte par f(x) sur un intervalle</li>
+            <li><strong>Minimum</strong> : la plus petite valeur atteinte par f(x) sur un intervalle</li>
+            <li><strong>Tableau de variations</strong> : un schéma qui indique les intervalles où f croît ou décroît</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">Lire l'image de 2 : on part de 2 sur l'axe des abscisses, on monte jusqu'à la courbe, on lit sur l'axe des ordonnées.</div>
+          <div class="formule">Lire les antécédents de 3 : on part de 3 sur l'axe des ordonnées et on compte les points où la courbe atteint cette hauteur.</div>
+          <div class="formule">Une fonction croissante sur [a ; b] atteint son maximum en b et son minimum en a.</div>
+          <div class="formule">Le tableau de variations résume le comportement sans dessiner toute la courbe.</div>
+        </div>
+        <div class="quiz-block" id="quiz-fonctions"></div>
+      </section>
+
+      <section class="page" id="geometrie" data-c="2">
+        <a class="retour" href="#accueil">← Retour aux domaines</a>
+        <div class="domain-head">
+          <div class="dot c2">📐</div>
+          <h2>Géométrie</h2>
+        </div>
+
+        <div class="sub-titre"><span class="badge b2">1. Vecteurs et translation</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Un vecteur porte à la fois une direction, un sens et une longueur : il décrit un déplacement. La translation qui associe un vecteur à des points fait glisser une figure sans la déformer. Les vecteurs sont l'outil idéal pour étudier les alignements, le parallélisme et les milieux.
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Vecteur</strong> : un déplacement caractérisé par sa direction, son sens et sa norme (longueur)</li>
+            <li><strong>Égalité de vecteurs</strong> : même direction, même sens et même norme</li>
+            <li><strong>Vecteur nul</strong> : le vecteur qui ne déplace aucun point</li>
+            <li><strong>Somme de vecteurs</strong> : le vecteur qui résulte de deux déplacements successifs (relation de Chasles)</li>
+            <li><strong>Colinéaires</strong> : deux vecteurs portés par des droites parallèles ou par la même droite</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">Relation de Chasles : AB + BC = AC (en vecteurs)</div>
+          <div class="formule">AB = CD équivaut à : ABCD est un parallélogramme (éventuellement aplati)</div>
+          <div class="formule">Si I est le milieu de [AB], alors AI = IB = AB/2 (en vecteurs)</div>
+          <div class="formule">A, B, C alignés si et seulement si AB et AC sont colinéaires</div>
+        </div>
+
+        <div class="sub-titre"><span class="badge b2">2. Repères et coordonnées</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Un repère du plan permet de repérer chaque point par ses coordonnées. Il devient alors possible de calculer : distances, milieux, coordonnées de vecteurs. C'est le pont entre la géométrie et le calcul.
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Repère orthonormé</strong> : un point O et deux axes perpendiculaires avec la même unité sur les deux</li>
+            <li><strong>Coordonnées d'un point</strong> : A(x ; y) : abscisse x et ordonnée y</li>
+            <li><strong>Coordonnées d'un vecteur</strong> : AB(x ; y) avec x = xB − xA et y = yB − yA</li>
+            <li><strong>Norme</strong> : la longueur d'un vecteur</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">Coordonnées du milieu : I((xA + xB)/2 ; (yA + yB)/2)</div>
+          <p class="ex">Exemple : milieu de A(1 ; 2) et B(5 ; 6) : I(3 ; 4).</p>
+          <div class="formule">AB et CD colinéaires si x × y′ − y × x′ = 0 (produit en croix nul)</div>
+          <div class="formule">Norme : AB = √((xB − xA)² + (yB − yA)²)</div>
+          <p class="ex">Exemple : A(0 ; 0) et B(3 ; 4) : AB = √(9 + 16) = √25 = 5.</p>
+        </div>
+
+        <div class="sub-titre"><span class="badge b2">3. Pythagore, Thalès et trigonométrie</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Le triangle rectangle concentre plusieurs résultats puissants : le théorème de Pythagore pour calculer des longueurs, le théorème de Thalès pour les proportions, et la trigonométrie pour relier angles et longueurs. Ces outils servent dans les problèmes de mesures et de démonstrations.
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Hypoténuse</strong> : le côté opposé à l'angle droit, toujours le plus long côté d'un triangle rectangle</li>
+            <li><strong>Cosinus, sinus, tangente</strong> : rapports de longueurs dans un triangle rectangle : cos = adjacent/hypoténuse, sin = opposé/hypoténuse, tan = opposé/adjacent</li>
+            <li><strong>Configuration de Thalès</strong> : deux droites parallèles coupées par deux sécantes : les triangles formés sont proportionnels</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>🖼️ Le triangle rectangle en image</h4>
+          <div class="courbes">
+            <figure class="courbe">
+              <svg width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 40 120 L 150 120 L 150 40 Z" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
+                <path d="M 138 120 L 138 108 L 150 108" fill="none" stroke="#047857" stroke-width="1.5"/>
+                <text x="88" y="136" font-size="11" fill="#047857">côté adjacent</text>
+                <text x="156" y="84" font-size="11" fill="#047857">opposé</text>
+                <text x="58" y="72" font-size="11" fill="#047857" transform="rotate(-35 58 72)">hypoténuse</text>
+                <circle cx="150" cy="40" r="4" fill="#059669"/>
+              </svg>
+              <figcaption>cos = adjacent / hypoténuse<small>sin = opposé / hypoténuse, tan = opposé / adjacent</small></figcaption>
+            </figure>
+            <figure class="courbe">
+              <svg width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 30 130 L 170 130 Z" stroke="#cbd5e1" stroke-width="1.5" fill="none"/>
+                <path d="M 30 130 L 170 130" stroke="#cbd5e1" stroke-width="1.5"/>
+                <path d="M 30 130 L 100 40 L 170 130" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 3"/>
+                <path d="M 30 130 L 60 90 L 170 130" fill="none" stroke="#047857" stroke-width="2"/>
+                <line x1="60" y1="90" x2="60" y2="130" stroke="#b45309" stroke-width="1.5"/>
+                <line x1="100" y1="40" x2="100" y2="130" stroke="#b45309" stroke-width="1.5"/>
+                <text x="48" y="82" font-size="10" fill="#047857">M</text>
+                <text x="95" y="32" font-size="10" fill="#94a3b8">N</text>
+                <text x="88" y="144" font-size="10" fill="#64748b">B</text>
+                <text x="166" y="144" font-size="10" fill="#64748b">C</text>
+              </svg>
+              <figcaption>Thalès<small>AM/AB = AN/AC = MN/BC : les longueurs sont proportionnelles</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">Théorème de Pythagore : si le triangle est rectangle en A, alors BC² = AB² + AC²</div>
+          <p class="ex">Exemple : AB = 3, AC = 4 : BC = √(9 + 16) = 5.</p>
+          <div class="formule">Théorème de Thalès : AM/AB = AN/AC = MN/BC</div>
+          <p class="ex">Exemple : AM = 2, AB = 6, AN = 3 : AC = (AB × AN)/AM = 9.</p>
+          <div class="formule">cos²(x) + sin²(x) = 1</div>
+          <p class="ex">Exemple : si cos(x) = 0,5 alors l'angle x vaut 60°.</p>
+        </div>
+        <div class="quiz-block" id="quiz-geometrie"></div>
+      </section>
+
+      <section class="page" id="stats" data-c="3">
+        <a class="retour" href="#accueil">← Retour aux domaines</a>
+        <div class="domain-head">
+          <div class="dot c3">📊</div>
+          <h2>Statistiques et probabilités</h2>
+        </div>
+
+        <div class="sub-titre"><span class="badge b3">1. Statistiques descriptives</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Les statistiques résument des listes de données par quelques valeurs clés : moyenne, médiane, étendue, quartiles. Elles permettent de comparer des séries et d'apprécier leur dispersion, par exemple des notes d'un contrôle ou des temps de trajet.
+        </div>
+        <div class="card">
+          <h4>🖼️ Une série en diagramme : notes d'un contrôle</h4>
+          <div class="courbes">
+            <figure class="courbe">
+              <svg width="280" height="180" viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+                <line x1="30" y1="150" x2="270" y2="150" stroke="#cbd5e1" stroke-width="1.5"/>
+                <line x1="30" y1="20" x2="30" y2="150" stroke="#cbd5e1" stroke-width="1.5"/>
+                <rect x="45"  y="90" width="28" height="60"  fill="#fbbf24" rx="3"/>
+                <rect x="90"  y="60" width="28" height="90"  fill="#fbbf24" rx="3"/>
+                <rect x="135" y="75" width="28" height="75"  fill="#fbbf24" rx="3"/>
+                <rect x="180" y="35" width="28" height="115" fill="#f59e0b" rx="3"/>
+                <rect x="225" y="50" width="28" height="100" fill="#fbbf24" rx="3"/>
+                <text x="48" y="166" font-size="10" fill="#64748b">8</text>
+                <text x="93" y="166" font-size="10" fill="#64748b">10</text>
+                <text x="138" y="166" font-size="10" fill="#64748b">12</text>
+                <text x="183" y="166" font-size="10" fill="#64748b">14</text>
+                <text x="228" y="166" font-size="10" fill="#64748b">16</text>
+                <text x="8" y="26" font-size="10" fill="#64748b">effectif</text>
+                <text x="215" y="30" font-size="10" fill="#b45309">note la plus fréquente : 14</text>
+              </svg>
+              <figcaption>Diagramme en barres<small>chaque barre = effectif d'une note ; la moyenne se calcule à partir des effectifs</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Effectif</strong> : le nombre de fois qu'une valeur apparaît dans la série</li>
+            <li><strong>Moyenne</strong> : la somme des valeurs divisée par l'effectif total</li>
+            <li><strong>Médiane</strong> : la valeur qui partage la série ordonnée en deux moitiés égales</li>
+            <li><strong>Étendue</strong> : la différence entre la plus grande et la plus petite valeur</li>
+            <li><strong>Quartiles</strong> : Q1 et Q3 laissent 25 % et 75 % des valeurs en dessous</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">Moyenne : x̄ = (n1x1 + n2x2 + …) / N</div>
+          <p class="ex">Exemple : notes 8, 10, 12, 14 : moyenne = (8 + 10 + 12 + 14)/4 = 11.</p>
+          <div class="formule">Médiane : ordonner la série puis prendre la valeur centrale (ou la moyenne des deux centrales)</div>
+          <p class="ex">Exemple : 8, 10, 12, 14 : médiane = (10 + 12)/2 = 11.</p>
+          <div class="formule">Étendue : 14 − 8 = 6 dans l'exemple précédent.</div>
+        </div>
+
+        <div class="sub-titre"><span class="badge b3">2. Probabilités</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Les probabilités mesurent la chance qu'un événement se produise, sur une échelle de 0 (impossible) à 1 (certain). Dans une situation d'équiprobabilité, calculer une probabilité revient à compter des cas favorables et des cas possibles.
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Expérience aléatoire</strong> : une expérience dont on ne peut pas prédire le résultat avec certitude</li>
+            <li><strong>Événement</strong> : un ensemble de résultats que l'on peut observer</li>
+            <li><strong>Équiprobabilité</strong> : tous les résultats ont la même chance d'apparaître</li>
+            <li><strong>Événement contraire</strong> : l'événement « A ne se produit pas », noté Ā</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">Équiprobabilité : P(A) = (nombre de cas favorables) / (nombre de cas possibles)</div>
+          <p class="ex">Exemple : tirer une carte rouge dans un jeu de 32 cartes : P = 16/32 = 1/2.</p>
+          <div class="formule">P(Ā) = 1 − P(A)</div>
+          <p class="ex">Exemple : si P(A) = 0,3 alors P(Ā) = 0,7.</p>
+          <div class="formule">Une probabilité est toujours comprise entre 0 et 1.</div>
+          <p class="ex">Exemple : deux dés, somme égale à 7 : 6 cas favorables sur 36, donc P = 1/6.</p>
+        </div>
+
+        <div class="sub-titre"><span class="badge b3">3. Échantillonnage et fluctuation</span></div>
+        <div class="card">
+          <h4>💡 Explication</h4>
+          Quand on répète une expérience aléatoire de nombreuses fois, les résultats fluctuent : les fréquences observées s'écartent un peu de la probabilité théorique. L'échantillonnage permet de savoir quels écarts sont normaux et quels écarts doivent faire douter d'une hypothèse.
+        </div>
+        <div class="card">
+          <h4>🖼️ La fluctuation en image : fréquence de « pile » sur 5 échantillons de 100 lancers</h4>
+          <div class="courbes">
+            <figure class="courbe">
+              <svg width="280" height="180" viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg">
+                <rect x="40" y="45" width="250" height="90" fill="#fef9c3" rx="4"/>
+                <line x1="40" y1="90" x2="290" y2="90" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 4"/>
+                <rect x="55"  y="72" width="18" height="18" fill="#d97706" rx="2"/>
+                <rect x="100" y="63" width="18" height="27" fill="#d97706" rx="2"/>
+                <rect x="145" y="80" width="18" height="10" fill="#d97706" rx="2"/>
+                <rect x="190" y="58" width="18" height="32" fill="#d97706" rx="2"/>
+                <rect x="235" y="70" width="18" height="20" fill="#d97706" rx="2"/>
+                <line x1="40" y1="135" x2="290" y2="135" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="46" y="152" font-size="10" fill="#64748b">Éch. 1</text>
+                <text x="91" y="152" font-size="10" fill="#64748b">Éch. 2</text>
+                <text x="136" y="152" font-size="10" fill="#64748b">Éch. 3</text>
+                <text x="181" y="152" font-size="10" fill="#64748b">Éch. 4</text>
+                <text x="226" y="152" font-size="10" fill="#64748b">Éch. 5</text>
+                <text x="8" y="94" font-size="10" fill="#16a34a">p=0,5</text>
+                <text x="120" y="40" font-size="10" fill="#b45309">zone jaune = intervalle de fluctuation [0,4 ; 0,6]</text>
+              </svg>
+              <figcaption>Les barres bougent d'un échantillon à l'autre<small>mais elles restent (presque toujours) dans la zone jaune</small></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="card">
+          <h4>📖 Définitions à connaître</h4>
+          <ul class="defs">
+            <li><strong>Échantillon</strong> : une répétition de n expériences identiques et indépendantes</li>
+            <li><strong>Fluctuation d'échantillonnage</strong> : les variations des fréquences observées d'un échantillon à l'autre</li>
+            <li><strong>Intervalle de fluctuation</strong> : l'intervalle dans lequel la fréquence observée se trouve avec une probabilité d'au moins 95 %</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>⭐ Propriétés</h4>
+          <div class="formule">Pour n répétitions et une probabilité p : avec une probabilité d'au moins 95 %, la fréquence observée est dans [p − 1/√n ; p + 1/√n]</div>
+          <p class="ex">Exemple : pièce équilibrée, n = 100, p = 0,5 : la fréquence de « pile » est très probablement dans [0,4 ; 0,6].</p>
+          <div class="formule">Si la fréquence observée sort de l'intervalle de fluctuation, on peut rejeter l'hypothèse d'une pièce équilibrée, par exemple.</div>
+        </div>
+        <div class="quiz-block" id="quiz-stats"></div>
+      </section>
+
+    </main>
+
+    <script>
+      var niveauCourant = 2;
+
+      /* ---------- Mini IA de calcul ---------- */
+      var iaChapitre = "calcul";
+
+      function fmt(n) {
+        var r = Math.round(n * 1000) / 1000;
+        return String(r).replace(".", ",");
+      }
+
+      function supVersCaret(s) {
+        var sup = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+        return s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (m) { return "^" + m.split("").map(function (c) { return sup[c]; }).join(""); })
+                .replace(/²/g, "^2").replace(/√/g, "racine ");
+      }
+
+      function parsePoly(s) {
+        var etapes = [];
+        s = s.replace(/²/g, "^2").replace(/\s+/g, "").replace(/−/g, "-").replace(/×/g, "*").replace(/·/g, "*");
+        var garde = 0;
+        while (s.indexOf("(") !== -1 && garde++ < 20) {
+          var produit = s.match(/\(([^()]*)\)\*?\(([^()]*)\)/);
+          if (produit) {
+            var p1 = lirePolySansParentheses(produit[1]);
+            var p2 = lirePolySansParentheses(produit[2]);
+            var pr = [p1[0] * p2[0], p1[0] * p2[1] + p1[1] * p2[0], p1[1] * p2[1]];
+            s = s.replace(produit[0], polyVersTexte(pr));
+            etapes.push("Produit développé : " + produit[0] + " = " + polyVersTexte(pr));
+            continue;
+          }
+          var carre = s.match(/\(([^()]*)\)(?:\^2)/);
+          if (carre) {
+            var pc = lirePolySansParentheses(carre[1]);
+            var cs = [pc[0] * pc[0], 2 * pc[0] * pc[1], pc[1] * pc[1]];
+            s = s.replace(carre[0], polyVersTexte(cs));
+            etapes.push("Carré développé : " + carre[0] + " = " + polyVersTexte(cs));
+            continue;
+          }
+          var groupe = s.match(/(-?\d+(?:[.,]\d+)?)?\*?\(([^()]*)\)/);
+          if (groupe) {
+            var k = groupe[1] ? Number(groupe[1].replace(",", ".")) : 1;
+            var pg = lirePolySansParentheses(groupe[2]);
+            var rs = [k * pg[0], k * pg[1], k * pg[2]];
+            s = s.replace(groupe[0], polyVersTexte(rs));
+            if (k !== 1) etapes.push("Distributivité : " + fmt(k) + " × (" + groupe[2] + ") = " + polyVersTexte(rs));
+            continue;
+          }
+          break;
+        }
+        var res = lirePolySansParentheses(s);
+        res.etapes = etapes;
+        return res;
+      }
+
+      function lirePolySansParentheses(s) {
+        var c = [0, 0, 0];
+        var tokens = s.match(/[+-]?[^+-]+/g) || [];
+        tokens.forEach(function (t) {
+          t = t.trim();
+          if (!t) return;
+          var signe = 1;
+          if (t[0] === "-") { signe = -1; t = t.slice(1); }
+          else if (t[0] === "+") t = t.slice(1);
+          if (t.indexOf("x") !== -1) {
+            var deg2 = /\^2/.test(t);
+            var nb = t.replace(/x(\^2)?/, "").replace(/\*$/, "");
+            var coef = nb === "" ? 1 : Number(nb.replace(",", "."));
+            if (deg2) c[2] += signe * coef; else c[1] += signe * coef;
+          } else if (t !== "") {
+            c[0] += signe * Number(t.replace(",", "."));
+          }
+        });
+        return c;
+      }
+
+      function polyVersTexte(c) {
+        var parts = [];
+        if (c[2]) parts.push((c[2] === 1 && parts.length ? "" : c[2] === -1 ? "-" : fmt(c[2])) + "x^2".replace("^2", "²"));
+        if (c[1]) parts.push((c[1] > 0 && parts.length ? "+ " : "") + (Math.abs(c[1]) === 1 ? (c[1] < 0 ? "-" : "") : fmt(c[1])) + "x");
+        if (c[0] || parts.length === 0) parts.push((c[0] > 0 && parts.length ? "+ " : "") + fmt(c[0]));
+        return parts.join(" ").replace(/\+ -/g, "- ").replace(/^- /, "-");
+      }
+
+      function evalNum(s) {
+        s = supVersCaret(s).replace(/\s+/g, "").replace(/−/g, "-").replace(/×|\*/g, "*").replace(/÷/g, "/").replace(/,/g, ".");
+        s = s.replace(/racine(\d+(?:\.\d+)?)/g, function (m, n) { return String(Math.sqrt(Number(n))); });
+        s = s.replace(/(\d+(?:\.\d+)?)\^(\d+)/g, function (m, b, e) { return String(Math.pow(Number(b), Number(e))); });
+        var morceaux = s.match(/[+-]?[^+-]+/g) || [];
+        var total = 0;
+        morceaux.forEach(function (m) {
+          var signe = 1;
+          if (m[0] === "-") { signe = -1; m = m.slice(1); }
+          else if (m[0] === "+") m = m.slice(1);
+          var facteurs = m.split(/[*\/]/);
+          var val = Number(facteurs[0]);
+          for (var i = 1; i < facteurs.length; i++) {
+            if (m.split(/([*\/])/)[2 * i - 1] === "*") val *= Number(facteurs[i]);
+            else val /= Number(facteurs[i]);
+          }
+          total += signe * val;
+        });
+        return total;
+      }
+
+      function resoudreLineaire(a, b) {
+        if (a === 0) return b === 0 ? "Tous les nombres sont solutions (l'égalité est toujours vraie)." : "Aucune solution (l'égalité est impossible).";
+        return "x = " + fmt(b / a);
+      }
+
+      function repondre(question) {
+        var etapes = [];
+        var q = question.trim();
+        if (!q) return null;
+        var veutDevelop = /dévelop|develop/i.test(q);
+        var veutFactoriser = /factoris/i.test(q);
+        q = q.replace(/(résoudre|calcule[rz]?|évalue[rz]?|développe[rz]?|developpe[rz]?|factorise[rz]?|l'équation|l'inéquation|équation|inéquation|suivante|l'expression|expression|et|puis)\s*[:?]*/gi, " ").trim();
+
+        // Fonction : définir et évaluer, ou chercher un antécédent
+        var fx = q.match(/f\s*\(\s*x\s*\)\s*=\s*([^,;]+)/i);
+        var xval = q.match(/(?:calcule|évalue|image(?:\s+de)?)\s+f\s*\(\s*(-?\d+(?:[.,]\d+)?)\s*\)/i) || q.match(/image\s+de\s+(-?\d+(?:[.,]\d+)?)/i);
+        var ante = q.match(/antécédents?\s+de\s+(-?\d+(?:[.,]\d+)?)/i);
+        if (ante && fx) {
+          var pa = parsePoly(fx[1]);
+          var va = Number(ante[1].replace(",", "."));
+          etapes.push("On cherche x tel que f(x) = " + fmt(va) + ", c'est-à-dire " + polyVersTexte(pa).replace(/^/, "") + " = " + fmt(va));
+          var c1 = pa[1], c0 = pa[0] - va;
+          etapes.push("Équation : " + fmt(c1) + "x " + (c0 >= 0 ? "+ " + fmt(c0) : "- " + fmt(-c0)) + " = 0");
+          return { titre: "Antécédents de " + fmt(va) + " par f", etapes: etapes, res: resoudreLineaire(c1, -c0) };
+        }
+        if (xval && fx) {
+          var pe = parsePoly(fx[1]);
+          var vx = Number(xval[1].replace(",", "."));
+          etapes.push("f(x) = " + polyVersTexte(pe) + ", donc f(" + fmt(vx) + ") = " + polyVersTexte(pe).replace(/x(?!\^)/g, "(" + fmt(vx) + ")"));
+          var valeur = pe[0] + pe[1] * vx + pe[2] * vx * vx;
+          etapes.push("Calcul : " + fmt(pe[0]) + " + " + fmt(pe[1]) + " × " + fmt(vx) + " + " + fmt(pe[2]) + " × " + fmt(vx) + "²");
+          return { titre: "Image de " + fmt(vx) + " par f", etapes: etapes, res: "f(" + fmt(vx) + ") = " + fmt(valeur) };
+        }
+
+        // Équation ou inéquation
+        var op = q.match(/(<=|>=|≤|≥|<|>|=)/);
+        if (op && /\bx\b|x/i.test(q)) {
+          var parties = q.split(op[1]);
+          if (parties.length === 2) {
+            var gauche = parsePoly(parties[0]);
+            var droite = parsePoly(parties[1]);
+            gauche.etapes && gauche.etapes.forEach(function (e) { etapes.push(e); });
+            droite.etapes && droite.etapes.forEach(function (e) { etapes.push(e); });
+            var a = gauche[1] - droite[1];
+            var b = droite[0] - gauche[0];
+            etapes.push("On regroupe : " + polyVersTexte(gauche) + " = " + polyVersTexte(droite) + "  ⟹  " + fmt(a) + "x = " + fmt(b));
+            var estIneq = op[1] !== "=";
+            var symbole = op[1];
+            if (a === 0) {
+              var res0 = (b === 0) === !estIneq;
+              return { titre: estIneq ? "Inéquation" : "Équation", etapes: etapes, res: res0 ? "Tous les nombres sont solutions." : "Aucune solution." };
+            }
+            var x = b / a;
+            if (!estIneq) {
+              if (gauche[2] - droite[2] !== 0) {
+                var c2 = gauche[2] - droite[2];
+                var c0 = gauche[0] - droite[0];
+                var c1 = gauche[1] - droite[1];
+                var disc = c1 * c1 - 4 * c2 * c0;
+                etapes.push("Équation du second degré réduite à " + polyVersTexte([c0, c1, c2]) + " = 0, discriminant Δ = " + fmt(disc));
+                if (disc < 0) return { titre: "Équation", etapes: etapes, res: "Δ < 0 : aucune solution réelle." };
+                var r1 = (-c1 - Math.sqrt(disc)) / (2 * c2), r2 = (-c1 + Math.sqrt(disc)) / (2 * c2);
+                return { titre: "Équation", etapes: etapes, res: disc === 0 ? "x = " + fmt(r1) : "x = " + fmt(Math.min(r1, r2)) + " ou x = " + fmt(Math.max(r1, r2)) };
+              }
+              return { titre: "Équation", etapes: etapes, res: resoudreLineaire(a, b) };
+            }
+            if (a < 0) {
+              etapes.push("On divise par " + fmt(a) + " (négatif) : le sens de l'inégalité change !");
+              symbole = symbole === "<" ? ">" : symbole === ">" ? "<" : symbole === "≤" ? "≥" : "≤";
+            } else {
+              etapes.push("On divise par " + fmt(a) + " (positif) : le sens ne change pas.");
+            }
+            x = Math.abs(x);
+            var val = fmt(x);
+            var intervalle;
+            if (symbole === "<") intervalle = "]−∞ ; " + val + "[";
+            else if (symbole === ">") intervalle = "]" + val + " ; +∞[";
+            else if (symbole === "≤") intervalle = "]−∞ ; " + val + "]";
+            else intervalle = "[" + val + " ; +∞[";
+            return { titre: "Inéquation", etapes: etapes, res: "x " + symbole + " " + val + ", c'est-à-dire x ∈ " + intervalle };
+          }
+        }
+
+        // Développer
+        if (veutDevelop) {
+          var expr = q.replace(/^[^:]*:/, "").replace(/développer?\s*(et|puis)?\s*(réduire)?/i, "").trim();
+          var pd = parsePoly(expr);
+          etapes = etapes.concat(pd.etapes || []);
+          return { titre: "Développement", etapes: etapes, res: polyVersTexte(pd) };
+        }
+
+        // Factoriser
+        if (veutFactoriser) {
+          var exprF = q.replace(/^[^:]*:/, "").replace(/factoriser?/i, "").trim();
+          var pf = parsePoly(exprF);
+          if (pf[2] === 0 && pf[1] === 0) return { titre: "Factorisation", etapes: etapes, res: "Il n'y a rien à factoriser : " + fmt(pf[0]) + " est déjà un simple nombre." };
+          var coefs = [Math.abs(pf[0]), Math.abs(pf[1]), Math.abs(pf[2])].filter(function (v) { return v !== 0; });
+          var gcd = coefs.reduce(function (g, v) { var a2 = g, b2 = v; while (b2) { var t = a2 % b2; a2 = b2; b2 = t; } return a2; });
+          var k2 = gcd > 1e-9 ? gcd : 1;
+          if (pf[0] === 0 && k2 > 1e-9) {
+            etapes.push("x est facteur commun, et " + fmt(k2) + " aussi : on factorise par " + fmt(k2) + "x");
+            var cy = pf[2] / k2, cx = pf[1] / k2;
+            var interieur = (cy === 1 ? "x" : fmt(cy) + "x") + (cx > 0 ? " + " + fmt(cx) : " - " + fmt(-cx));
+            return { titre: "Factorisation", etapes: etapes, res: fmt(k2) + "x(" + interieur + ")" };
+          }
+          if (pf[2] === 0 && k2 > 1) {
+            etapes.push("Facteur commun : " + fmt(k2) + " apparaît dans " + fmt(pf[0]) + " et " + fmt(pf[1]) + "x");
+            return { titre: "Factorisation", etapes: etapes, res: fmt(k2) + "(" + polyVersTexte([pf[0] / k2, pf[1] / k2, 0]) + ")" };
+          }
+          var s1 = Math.sqrt(pf[2]), s2 = Math.sqrt(Math.abs(pf[0]));
+          if (Math.abs(pf[1]) < 1e-9 && Number.isInteger(s1) && Number.isInteger(s2)) {
+            etapes.push("Différence de deux carrés : a² − b² = (a + b)(a − b)");
+            var form = fmt(s1) + "x et " + fmt(s2);
+            return { titre: "Factorisation", etapes: etapes, res: "(" + form.replace(" et ", "+") + ")(" + form.replace(" et ", "-") + ")" };
+          }
+          var sq = Math.sqrt(pf[2]);
+          if (pf[2] > 0 && Number.isInteger(sq) && Math.abs(pf[1] - 2 * sq * Math.sqrt(Math.abs(pf[0]))) < 1e-9 && pf[0] >= 0) {
+            var sb = Math.sqrt(pf[0]);
+            etapes.push("Identité remarquable (a + b)² = a² + 2ab + b²");
+            return { titre: "Factorisation", etapes: etapes, res: "(" + fmt(sq) + "x + " + fmt(sb) + ")²" };
+          }
+          return { titre: "Factorisation", etapes: etapes, res: "Je ne reconnais pas de factorisation simple ici (facteur commun ou identité remarquable). Réessaie avec 5x² - 10x ou x² - 16.", erreur: true };
+        }
+
+        // Puissances et racines (calcul purement numérique)
+        if (!/[a-z]/i.test(q.replace(/racine/g, "").replace(/√/g, "")) || /racine|\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]/i.test(q)) {
+          var sansLettres = q.replace(/x/g, "");
+          if (/[0-9]/.test(sansLettres) && /[+*×\/÷-]/.test(sansLettres) || /racine|\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(sansLettres)) {
+            var v = evalNum(sansLettres);
+            if (!isNaN(v)) {
+              etapes.push("Je convertis les puissances et les racines, puis j'applique les priorités de calcul.");
+              return { titre: "Calcul numérique", etapes: etapes, res: fmt(v) };
+            }
+          }
+        }
+
+        return null;
+      }
+
+      function afficherReponseIA() {
+        var zone = document.getElementById("ia-reponse");
+        var question = document.getElementById("ia-question").value;
+        var rep = repondre(question);
+        zone.innerHTML = "";
+        if (!rep) {
+          zone.className = "ia-reponse erreur visible";
+          zone.innerHTML = "<p class='r-titre'>🤔 Humble IA n'a pas compris ce calcul.</p><p>Humble IA comprend par exemple : <b>2x - 6 = 0</b>, <b>-2x + 4 &lt; 6</b>, <b>développer (x + 2)(x + 3)</b>, <b>factoriser 5x² - 10x</b>, <b>f(x) = 2x + 3, calcule f(5)</b>, <b>antécédent de 0 par f(x) = 2x + 3</b>, <b>√3 × √12</b>, <b>2⁵ × 2³</b>.</p>";
+          return;
+        }
+        var noteChap = iaChapitre === "geometrie" ? " (Astuce géométrie : Humble IA excelle en calcul ; pour Pythagore et Thalès, sers-toi des fiches 📐.)"
+          : iaChapitre === "stats" ? " (Astuce stats : pour moyennes et probabilités, les fiches 📊 détaillent les formules.)" : "";
+        zone.className = "ia-reponse visible";
+        var html = "<p class='r-titre'>✅ " + rep.titre + noteChap + "</p>";
+        (rep.etapes || []).forEach(function (e) { html += "<p class='r-etape'>• " + e + "</p>"; });
+        html += "<p class='r-resultat'>" + rep.res + "</p>";
+        zone.innerHTML = html;
+      }
+
+      var histoires = [
+        { titre: "Le cri d'Eurêka", texte: "Vers 250 av. J.-C., le savant grec Archimède doit savoir si la couronne du roi est en or pur. En prenant son bain, il remarque que l'eau déborde quand il s'y enfonce : le volume déplacé révèle le volume d'un objet ! Si fou, il court dans les rues en criant « Eurêka ! » (« j'ai trouvé »). Il vient d'inventer une méthode pour mesurer des volumes irréguliers… grâce aux mathématiques.", auteur: "Archimède et la couronne du roi Hiéron" },
+        { titre: "La dette de 272 000 ans", texte: "Un échiquier, un roi qui veut récompenser l'inventeur des échecs : « demande ce que tu veux ». L'inventeur demande 1 grain de riz sur la première case, 2 sur la deuxième, 4 sur la troisième, et ainsi de suite en doublant. Le roi accepte… sans savoir que la 64e case seule demande plus de 9 milliards de milliards de grains ! Le total dépasse tout le riz de la planète. C'est la puissance explosive des puissances de 2.", auteur: "La légende de l'échiquier" },
+        { titre: "Le code secret de César", texte: "Jules César écrivait ses messages militaires en décalant chaque lettre de 3 rangs : un A devenait un D. C'est l'un des premiers chiffrements de l'histoire ! Aujourd'hui, tes messages sécurisés utilisent le même principe… mais avec des nombres premiers gigantesques que personne ne sait factoriser rapidement. Les maths protègent tes secrets depuis 2 000 ans.", auteur: "Le chiffre de César et la cryptographie" },
+        { titre: "L'homme qui comptait sur ses doigts… jusqu'à 9999", texte: "Les Romains comptaient sur leurs doigts avec une astuce étonnante : la main gauche donnait les unités et les dizaines, la main droite les centaines et les milliers. Avec seulement 10 doigts, un marchand romain pouvait montrer jusqu'à 9 999 ! Le mot « calcul » vient d'ailleurs des cailloux (calculi) qu'on alignait pour compter.", auteur: "Compter comme un Romain" },
+        { titre: "Une mesure de basket… 2 200 ans après", texte: "Ératosthène, bibliothécaire à Alexandrie, veut mesurer la Terre. Il compare l'ombre d'un bâton dans deux villes différentes le même jour, fait un petit calcul de proportion… et trouve environ 40 000 km de circonférence. Erreur d'à peine quelques pour cent, avec un bâton et un cerveau ! Mieux que bien des mesures modernes de l'époque.", auteur: "Ératosthène mesure la Terre (240 av. J.-C.)" },
+        { titre: "Le nombre qui a fait trembler les Pythagoriciens", texte: "Les disciples de Pythagore croyaient que tout nombre pouvait s'écrire comme une fraction. Puis l'un d'eux découvre que la diagonale d'un carré de côté 1, notée √2, ne peut pas s'écrire comme une fraction ! La légende dit que la secte a jeté le traître à la mer… Mais l'irrationnel était là pour rester : certains nombres refusent d'être des fractions.", auteur: "Le scandale de √2" },
+        { titre: "La reine des mathématiques sans papier", texte: "Au XIXe siècle, Sophie Germain étudie les maths en cachette : ses parents lui confisquent bougies et vêtements la nuit pour l'en empêcher ! Elle devient pourtant l'une des premières grandes mathématiciennes, et son travail sert encore aujourd'hui à sécuriser tes messages sur internet.", auteur: "Sophie Germain, mathématicienne interdite" },
+        { titre: "Le tic-tac qui fait 60", texte: "Pourquoi 60 secondes dans une minute, 60 minutes dans une heure, 360 degrés dans un cercle ? Merci les Babyloniens ! Il y a 4 000 ans, ils comptaient en base 60 car 60 se divise par 2, 3, 4, 5, 6, 10, 12, 15, 20 et 30 : ultra-pratique pour partager. Leur choix nous accompagne encore à chaque heure qui passe.", auteur: "L'héritage babylonien" },
+        { titre: "Le parapluie qui a trouvé la lune", texte: "Hypatie d'Alexandrie (IVe siècle) enseignait les mathématiques et l'astronomie, et construisait des instruments comme l'astrolabe pour mesurer la position des étoiles. Avec des triangles et des angles, on peut calculer la distance jusqu'à la Lune : c'est la trigonométrie, l'art de mesurer l'inatteignable.", auteur: "Hypatie et la mesure des étoiles" },
+        { titre: "1 + 2 + 3 + … + 100 en une seconde", texte: "À 9 ans, Carl Gauss reçoit une punition : « additionne tous les nombres de 1 à 100 ». Il répond en quelques instants : 5050 ! Son secret : 1 + 100 = 101, 2 + 99 = 101… il y a 50 paires qui font 101, donc 50 × 101 = 5050. Chercher une astuce vaut mieux que calculer bêtement : c'est ça, l'esprit mathématique.", auteur: "Le petit Gauss et la punition de génie" },
+        { titre: "Le zéro, une invention révolutionnaire", texte: "Pendant des siècles, les Romains écrivaient MMXXVI pour les années : fastidieux ! Les mathématiciens indiens inventent le zéro et la position des chiffres au Ve siècle : 2, 20 et 200 s'écrivent avec le même chiffre, seule la place change. Le mot « chiffre » vient d'ailleurs du mot arabe « sifr »… qui signifie zéro !", auteur: "L'invention du zéro" },
+        { titre: "Une probabiliste dans les salons", texte: "Au XVIIIe siècle, Émilie du Châtelet traduit les Principia de Newton et applique les probabilités aux jeux de hasard. Avec Blaise Pascal et Pierre de Fermat, qui échangeaient des lettres pour savoir quand gagner aux dés, la théorie des probabilités est née… de questions de pari entre amis !", auteur: "Émilie du Châtelet et le pari des probabilités" },
+        { titre: "Le secret de Mona Lisa", texte: "Léonard de Vinci utilisait le nombre d'or (environ 1,618) pour composer ses tableaux : le rapport entre certaines distances de la Joconde s'en approche. Ce nombre apparaît aussi dans les tournesols et les coquillages : la suite de Fibonacci (1, 1, 2, 3, 5, 8, 13…) dont chaque terme divisé par le précédent tend vers 1,618. La nature fait des maths !", auteur: "Le nombre d'or, de la nature à l'art" },
+        { titre: "La guerre des quarantaines", texte: "René Descartes et Pierre de Fermat inventent indépendamment, vers 1637, les coordonnées : relier la géométrie et l'algèbre grâce aux axes x et y. Depuis, chaque figure peut se calculer et chaque équation peut se dessiner. Ton cours de maths de seconde tient entier dans cette idée : le repère !", auteur: "Descartes, Fermat et le pont entre géométrie et calcul" },
+        { titre: "Les nœuds marins qui ont créé la théorie des graphes", texte: "En 1736, Euler se demande si l'on peut traverser les 7 ponts de Königsberg en ne passant qu'une fois par chacun. Réponse : non ! En modélisant la ville par des points et des liens, il invente la théorie des graphes, qui sert aujourd'hui pour GPS, réseaux sociaux et internet.", auteur: "Euler et les 7 ponts de Königsberg" }
+      ];
+
+      function afficherHistoire() {
+        var zone = document.getElementById("histoire-du-jour");
+        if (!zone) return;
+        var debut = new Date(new Date().getFullYear(), 0, 0);
+        var jour = Math.floor((new Date() - debut) / 86400000);
+        var h = histoires[jour % histoires.length];
+        var options = { weekday: "long", day: "numeric", month: "long" };
+        var dateTxt = new Date().toLocaleDateString("fr-FR", options);
+        zone.innerHTML =
+          '<span class="etiquette">📖 L\'histoire du jour</span>' +
+          "<h3>" + h.titre + "</h3>" +
+          "<p>" + h.texte + "</p>" +
+          '<p class="date">' + h.auteur + " • " + dateTxt + " • nouvelle histoire chaque jour !</p>";
+      }
+
+      afficherHistoire();
+
+      var banques = {
+        "quiz-nombres": [
+          { n: 1, q: "Développer : 4(x + 3) = ?", reps: ["4x + 3", "4x + 12", "x + 12"], ok: 1, d: "4 × x = 4x et 4 × 3 = 12, donc 4(x + 3) = 4x + 12." },
+          { n: 1, q: "2⁴ × 2³ = ?", reps: ["2⁷", "2¹²", "4⁷"], ok: 0, d: "On additionne les exposants : 4 + 3 = 7, donc 2⁴ × 2³ = 2⁷." },
+          { n: 1, q: "7⁰ = ?", reps: ["0", "1", "7"], ok: 1, d: "Toute puissance d'exposant 0 vaut 1 : 7⁰ = 1." },
+          { n: 1, q: "Résoudre : 5x − 15 = 0", reps: ["x = 3", "x = −3", "x = 15"], ok: 0, d: "5x = 15 puis x = 15/5 = 3." },
+          { n: 1, q: "√49 = ?", reps: ["7", "24,5", "−7"], ok: 0, d: "7 × 7 = 49, donc √49 = 7 (on prend la racine positive)." },
+          { n: 1, q: "√2 est un nombre…", reps: ["rationnel", "entier naturel", "irrationnel"], ok: 2, d: "√2 ne peut pas s'écrire comme une fraction d'entiers : il est irrationnel." },
+          { n: 1, q: "x ≥ 4 se traduit par l'intervalle…", reps: ["]−∞ ; 4]", "[4 ; +∞[", "]4 ; +∞["], ok: 1, d: "« supérieur ou égal » : borne 4 incluse (crochet fermé) et on va jusqu'à +∞ (toujours ouvert)." },
+          { n: 2, q: "Développer : (x + 2)(x + 5) = ?", reps: ["x² + 7x + 10", "x² + 10x + 7", "x² + 10"], ok: 0, d: "x² + 5x + 2x + 10 = x² + 7x + 10 (double distributivité)." },
+          { n: 2, q: "Factoriser : 6x² − 18x = ?", reps: ["6x(x − 3)", "6(x² − 18x)", "x(6x − 18x)"], ok: 0, d: "Facteur commun 6x : 6x² − 18x = 6x(x − 3). Vérification : 6x × x = 6x² et 6x × (−3) = −18x." },
+          { n: 2, q: "Factoriser : x² − 16 = ?", reps: ["(x − 4)²", "(x + 4)(x − 4)", "(x + 4)²"], ok: 1, d: "x² − 16 = x² − 4² = (x + 4)(x − 4) (différence de carrés)." },
+          { n: 2, q: "10⁵ / 10² = ?", reps: ["10³", "10⁷", "10¹⁰"], ok: 0, d: "On soustrait les exposants : 5 − 2 = 3, donc 10⁵ / 10² = 10³." },
+          { n: 2, q: "√3 × √27 = ?", reps: ["√30", "9", "3"], ok: 1, d: "√3 × √27 = √(3 × 27) = √81 = 9." },
+          { n: 2, q: "Résoudre : (x − 2)(x + 7) = 0", reps: ["x = 2 ou x = −7", "x = −2 ou x = 7", "x = 2 ou x = 7"], ok: 0, d: "Produit nul : x − 2 = 0 donc x = 2, ou x + 7 = 0 donc x = −7." },
+          { n: 2, q: "3x + 5 = x − 3 donc x = …", reps: ["−4", "4", "−1"], ok: 0, d: "3x − x = −3 − 5 donc 2x = −8 donc x = −4." },
+          { n: 2, q: "√32 simplifié donne…", reps: ["4√2", "2√8", "16√2"], ok: 0, d: "32 = 16 × 2 et √16 = 4, donc √32 = 4√2." },
+          { n: 3, q: "−3x &gt; 9 équivaut à…", reps: ["x &gt; −3", "x &lt; −3", "x &lt; 3"], ok: 1, d: "On divise par −3 (négatif) : le sens change, donc x &lt; 9/(−3) = −3." },
+          { n: 3, q: "Développer et réduire : (3x + 1)(2x − 3) = ?", reps: ["6x² − 7x − 3", "6x² − 11x − 3", "6x² + 7x − 3"], ok: 0, d: "6x² − 9x + 2x − 3 = 6x² − 7x − 3." },
+          { n: 3, q: "Factoriser : 12x² − 3 = ?", reps: ["3(2x − 1)(2x + 1)", "3(4x − 1)²", "12(x − 1)(x + 1)"], ok: 0, d: "12x² − 3 = 3(4x² − 1) = 3(2x − 1)(2x + 1) (différence de carrés)." },
+          { n: 3, q: "Résoudre : 3x² = 12", reps: ["x = 2", "x = 2 ou x = −2", "x = 4"], ok: 1, d: "x² = 12/3 = 4, donc x = √4 = 2 ou x = −2 (deux solutions !)." },
+          { n: 3, q: "(x + 3)² développé donne…", reps: ["x² + 9", "x² + 6x + 9", "x² + 3x + 9"], ok: 1, d: "Identité (a + b)² = a² + 2ab + b² : x² + 2×3×x + 9 = x² + 6x + 9." },
+          { n: 3, q: "√8 + √18 = ?", reps: ["5√2", "√26", "6√2"], ok: 0, d: "√8 = 2√2 et √18 = 3√2, donc 2√2 + 3√2 = 5√2." },
+          { n: 3, q: "Un antécédent de −1/3 par (3x + 1) dans (x−4)(3x+1) = 0 est…", reps: ["x = −1/3", "x = 1/3", "x = 4"], ok: 0, d: "3x + 1 = 0 donc 3x = −1 donc x = −1/3." }
+        ],
+        "quiz-fonctions": [
+          { n: 1, q: "Si f(x) = 3x − 2, alors f(4) = ?", reps: ["10", "12", "6"], ok: 0, d: "f(4) = 3 × 4 − 2 = 12 − 2 = 10." },
+          { n: 1, q: "f(x) = 2x + 5 : l'image de 1 est…", reps: ["7", "5", "2"], ok: 0, d: "f(1) = 2 × 1 + 5 = 7." },
+          { n: 1, q: "Un antécédent de 4 par f(x) = 2x est…", reps: ["2", "8", "4"], ok: 0, d: "On résout 2x = 4 donc x = 4/2 = 2." },
+          { n: 1, q: "La courbe de f(x) = ax + b est…", reps: ["une parabole", "une droite", "une hyperbole"], ok: 1, d: "Toute fonction affine a pour courbe une droite." },
+          { n: 1, q: "Le maximum d'une fonction est…", reps: ["la plus grande valeur de f(x)", "la plus petite valeur de f(x)", "un antécédent"], ok: 0, d: "Le maximum est la plus grande valeur atteinte par f(x) sur l'intervalle." },
+          { n: 2, q: "La fonction carré f(x) = x² est…", reps: ["croissante sur [0 ; +∞[", "décroissante sur [0 ; +∞[", "constante"], ok: 0, d: "x² augmente quand x augmente sur [0 ; +∞[ : elle y est croissante (décroissante sur ]−∞ ; 0])." },
+          { n: 2, q: "f(x) = 1/x est définie pour…", reps: ["x ≠ 0", "x ≥ 0", "tous les x"], ok: 0, d: "On ne peut pas diviser par 0, donc 1/x existe seulement pour x ≠ 0." },
+          { n: 2, q: "f(x) = √x est définie pour…", reps: ["tous les x", "x &gt; 0", "x ≥ 0"], ok: 2, d: "La racine carrée existe à partir de 0 inclus : ensemble de définition [0 ; +∞[." },
+          { n: 2, q: "f(x) = −2x + 1 est…", reps: ["croissante", "décroissante", "ni l'un ni l'autre"], ok: 1, d: "Le coefficient directeur a = −2 est négatif : la fonction affine est décroissante." },
+          { n: 2, q: "Dans f(x) = 5x − 3, le coefficient directeur est…", reps: ["−3", "5", "5x"], ok: 1, d: "Dans ax + b, a est le coefficient directeur : ici a = 5, et b = −3 est l'ordonnée à l'origine." },
+          { n: 2, q: "Pour lire l'image de 2 sur une courbe, on part…", reps: ["de l'axe des ordonnées", "de l'axe des abscisses", "de l'origine"], ok: 1, d: "On part de 2 sur l'axe des abscisses (horizontal), on monte jusqu'à la courbe, on lit sur l'axe vertical." },
+          { n: 3, q: "La fonction inverse est décroissante sur…", reps: ["]−∞ ; +∞[", "]0 ; +∞[", "[0 ; +∞["], ok: 1, d: "Elle est décroissante sur ]0 ; +∞[ et sur ]−∞ ; 0[ séparément, mais pas sur les deux réunis." },
+          { n: 3, q: "Si f(2) = 0, alors 2 est…", reps: ["l'image de 0", "un antécédent de 0", "le maximum"], ok: 1, d: "f(2) = 0 : le nombre 0 a pour image… attention : 2 est l'antécédent dont l'image est 0." },
+          { n: 3, q: "L'ordonnée à l'origine de f(x) = 3x + 7 est…", reps: ["3", "7", "10"], ok: 1, d: "C'est b = 7 : la courbe coupe l'axe des ordonnées au point (0 ; 7)." },
+          { n: 3, q: "f(x) = x² : l'image de −3 est…", reps: ["−9", "9", "6"], ok: 1, d: "(−3)² = 9 : le carré d'un négatif est positif." },
+          { n: 3, q: "f(x) = 1/x : f(−2) = ?", reps: ["0,5", "−0,5", "−2"], ok: 1, d: "f(−2) = 1/(−2) = −0,5." }
+        ],
+        "quiz-geometrie": [
+          { n: 1, q: "Un vecteur est caractérisé par…", reps: ["sa direction, son sens et sa norme", "son point de départ uniquement", "sa couleur"], ok: 0, d: "Direction, sens et norme (longueur) : trois caractéristiques." },
+          { n: 1, q: "La relation de Chasles donne AB + BC = …", reps: ["AC", "CA", "BA"], ok: 0, d: "Aller de A à B puis de B à C revient à aller directement de A à C." },
+          { n: 1, q: "Dans un triangle rectangle, l'hypoténuse est…", reps: ["le plus petit côté", "le côté opposé à l'angle droit", "un angle"], ok: 1, d: "L'hypoténuse fait face à l'angle droit et est toujours le plus long côté." },
+          { n: 1, q: "cos(x) = côté adjacent / …", reps: ["côté opposé", "hypoténuse", "périmètre"], ok: 1, d: "cos = adjacent / hypoténuse (SOH-CAH-TOA)." },
+          { n: 1, q: "cos²(x) + sin²(x) = ?", reps: ["0", "1", "2"], ok: 1, d: "C'est une identité toujours vraie : cos² + sin² = 1." },
+          { n: 2, q: "Le milieu de A(2 ; 3) et B(4 ; 7) est…", reps: ["(3 ; 5)", "(6 ; 10)", "(2 ; 4)"], ok: 0, d: "I((2+4)/2 ; (3+7)/2) = I(3 ; 5)." },
+          { n: 2, q: "AB(3 ; 4) a pour norme…", reps: ["7", "5", "25"], ok: 1, d: "‖AB‖ = √(3² + 4²) = √(9 + 16) = √25 = 5." },
+          { n: 2, q: "Triangle rectangle de côtés 5 et 12 : l'hypoténuse vaut…", reps: ["13", "17", "7"], ok: 0, d: "h² = 5² + 12² = 25 + 144 = 169, donc h = √169 = 13." },
+          { n: 2, q: "sin(x) = …", reps: ["opposé / hypoténuse", "adjacent / hypoténuse", "opposé / adjacent"], ok: 0, d: "sin = opposé / hypoténuse (SOH-CAH-TOA)." },
+          { n: 2, q: "A(1 ; 1), B(4 ; 5) : le vecteur AB a pour coordonnées…", reps: ["(3 ; 4)", "(5 ; 6)", "(−3 ; −4)"], ok: 0, d: "AB(4 − 1 ; 5 − 1) = AB(3 ; 4)." },
+          { n: 3, q: "Thalès : AM/AB = AN/AC = …", reps: ["MN/BC", "BC/MN", "AB/AM"], ok: 0, d: "Les trois rapports sont égaux : AM/AB = AN/AC = MN/BC." },
+          { n: 3, q: "Thalès : AM = 2, AB = 6, AN = 3. Alors AC = …", reps: ["9", "1", "4"], ok: 0, d: "AM/AB = AN/AC donc 2/6 = 3/AC donc AC = 6 × 3 / 2 = 9." },
+          { n: 3, q: "AB(2 ; 3) et CD(4 ; 6) sont…", reps: ["colinéaires car 2×6 − 3×4 = 0", "perpendiculaires", "de normes différentes"], ok: 0, d: "xy′ − yx′ = 2×6 − 3×4 = 12 − 12 = 0 : vecteurs colinéaires." },
+          { n: 3, q: "Si I est le milieu de [AB], alors…", reps: ["AI = IB (en vecteurs)", "AI = 2IB", "AB = AI"], ok: 0, d: "Le milieu donne AI = IB = AB/2 en vecteurs." },
+          { n: 3, q: "A(0 ; 0) et B(−3 ; 4) : la distance AB vaut…", reps: ["5", "7", "√7"], ok: 0, d: "AB = √((−3)² + 4²) = √(9 + 16) = √25 = 5." },
+          { n: 3, q: "cos(60°) = 0,5. Si cos(x) = 0,5 alors x = …", reps: ["30°", "60°", "45°"], ok: 1, d: "Par lecture directe : cos(60°) = 0,5, donc x = 60°." }
+        ],
+        "quiz-stats": [
+          { n: 1, q: "Moyenne de 4, 6, 8, 10 ?", reps: ["7", "8", "6"], ok: 0, d: "(4 + 6 + 8 + 10)/4 = 28/4 = 7." },
+          { n: 1, q: "La médiane partage la série ordonnée…", reps: ["en deux moitiés égales", "en quatre parts", "selon la moyenne"], ok: 0, d: "Autant de valeurs en dessous qu'au-dessus." },
+          { n: 1, q: "Médiane de 2, 5, 9, 12, 20 ?", reps: ["9", "5", "12"], ok: 0, d: "Série déjà ordonnée de 5 valeurs : la médiane est la 3e valeur, c'est-à-dire 9." },
+          { n: 1, q: "Une probabilité est toujours comprise entre…", reps: ["0 et 100", "0 et 1", "−1 et 1"], ok: 1, d: "De 0 (impossible) à 1 (certain)." },
+          { n: 1, q: "Probabilité de pile avec une pièce équilibrée ?", reps: ["0,5", "1", "0,25"], ok: 0, d: "1 cas favorable sur 2 cas possibles : P = 1/2 = 0,5." },
+          { n: 2, q: "L'étendue de 3, 7, 15 est…", reps: ["12", "15", "7"], ok: 0, d: "15 − 3 = 12." },
+          { n: 2, q: "P(Ā) si P(A) = 0,7 ?", reps: ["0,7", "0,3", "1,7"], ok: 1, d: "P(Ā) = 1 − P(A) = 1 − 0,7 = 0,3." },
+          { n: 2, q: "Avec un dé équilibré, P(nombre pair) = ?", reps: ["1/2", "1/3", "1/6"], ok: 0, d: "3 cas favorables (2, 4, 6) sur 6 possibles : P = 3/6 = 1/2." },
+          { n: 2, q: "Q1 laisse en dessous…", reps: ["25 % des valeurs", "50 % des valeurs", "75 % des valeurs"], ok: 0, d: "Le premier quartile Q1 laisse 25 % des valeurs en dessous (Q3 en laisse 75 %)." },
+          { n: 2, q: "L'effectif d'une valeur, c'est…", reps: ["le nombre de fois qu'elle apparaît", "sa moyenne", "son pourcentage uniquement"], ok: 0, d: "L'effectif compte les répétitions de la valeur dans la série." },
+          { n: 3, q: "Deux dés : P(somme = 7) = ?", reps: ["1/6", "1/12", "7/36"], ok: 0, d: "Cas favorables : (1,6) (2,5) (3,4) (4,3) (5,2) (6,1), soit 6 sur 36 : P = 6/36 = 1/6." },
+          { n: 3, q: "n = 100, p = 0,5 : la fréquence de pile est très probablement dans…", reps: ["[0,4 ; 0,6]", "[0,49 ; 0,51]", "[0,2 ; 0,8]"], ok: 0, d: "1/√100 = 0,1 : intervalle [0,5 − 0,1 ; 0,5 + 0,1] = [0,4 ; 0,6]." },
+          { n: 3, q: "Moyenne pondérée : notes 8 (coef 1), 12 (coef 2), 14 (coef 1) ?", reps: ["11,5", "11,3", "12"], ok: 0, d: "(8×1 + 12×2 + 14×1)/(1+2+1) = (8 + 24 + 14)/4 = 46/4 = 11,5." },
+          { n: 3, q: "On tire une carte d'un jeu de 32. P(roi) = ?", reps: ["4/32 = 1/8", "1/32", "1/4"], ok: 0, d: "4 rois sur 32 cartes : P = 4/32 = 1/8." },
+          { n: 3, q: "Si la fréquence observée sort de l'intervalle de fluctuation, on…", reps: ["peut rejeter l'hypothèse", "garde l'hypothèse à tout prix", "refait indéfiniment"], ok: 0, d: "Avec une probabilité de 95 %, la fréquence devrait rester dedans : si elle sort, l'hypothèse est mise en doute." },
+          { n: 3, q: "Médiane de 3, 7, 8, 10 ?", reps: ["7,5", "8", "7"], ok: 0, d: "Série paire : médiane = (7 + 8)/2 = 7,5." }
+        ]
+      };
+
+      function melanger(tab) {
+        var copie = tab.slice();
+        for (var i = copie.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copie[i]; copie[i] = copie[j]; copie[j] = tmp;
+        }
+        return copie;
+      }
+
+      function choisirQuestions(banque, niveau) {
+        var duNiveau = melanger(banque.filter(function (q) { return q.n === niveau; }));
+        var autres = melanger(banque.filter(function (q) { return q.n !== niveau; }));
+        var res = duNiveau.slice(0, 10);
+        var i = 0;
+        while (res.length < 10 && i < autres.length) { res.push(autres[i]); i++; }
+        return melanger(res);
+      }
+
+      function lancerQuiz(id, banque) {
+        var zone = document.getElementById(id);
+        if (!zone) return;
+        zone.innerHTML = "";
+        var titre = document.createElement("h3");
+        titre.textContent = "📝 Quiz : vérifie tes connaissances (10 questions)";
+        zone.appendChild(titre);
+        var selecteur = document.createElement("div");
+        selecteur.className = "quiz-niveaux";
+        [[1, "🌱 Facile"], [2, "⚡ Moyen"], [3, "🔥 Difficile"]].forEach(function (nv) {
+          var b = document.createElement("button");
+          b.textContent = nv[1];
+          if (nv[0] === niveauCourant) b.classList.add("actif");
+          b.addEventListener("click", function () {
+            if (niveauCourant === nv[0]) return;
+            niveauCourant = nv[0];
+            lancerTousLesQuiz();
+          });
+          selecteur.appendChild(b);
+        });
+        zone.appendChild(selecteur);
+        var sous = document.createElement("p");
+        sous.textContent = "Choisis ton niveau juste en dessous, puis clique sur la bonne réponse : le détail du calcul s'affiche en gris.";
+        zone.appendChild(sous);
+
+        var questions = choisirQuestions(banque, niveauCourant);
+        var score = 0;
+        var fait = 0;
+
+        questions.forEach(function (qz) {
+          var bloc = document.createElement("div");
+          var pq = document.createElement("div");
+          pq.className = "quiz-q";
+          pq.innerHTML = qz.q;
+          bloc.appendChild(pq);
+          qz.reps.forEach(function (rep, k) {
+            var b = document.createElement("button");
+            b.className = "quiz-rep";
+            b.innerHTML = rep;
+            b.addEventListener("click", function () {
+              var groupe = [];
+              var n = pq.nextSibling;
+              while (n && n.className === "quiz-rep") { groupe.push(n); n = n.nextSibling; }
+              groupe.forEach(function (gb, idx) {
+                gb.disabled = true;
+                if (idx === qz.ok) gb.classList.add("ok");
+                else if (gb === b) gb.classList.add("ko");
+              });
+              var det = document.createElement("p");
+              det.className = "detail";
+              det.textContent = "Détail : " + qz.d;
+              bloc.appendChild(det);
+              if (k === qz.ok) score++;
+              fait++;
+              if (fait === questions.length) {
+                var sz = document.createElement("div");
+                sz.className = "quiz-score";
+                sz.textContent = "Score final : " + score + " / " + questions.length +
+                  (score === questions.length ? " 🎉 Parfait !" : " 📚 Relis les fiches ci-dessus !");
+                zone.appendChild(sz);
+                var rejouer = document.createElement("button");
+                rejouer.className = "quiz-btn";
+                rejouer.textContent = "🔄 Réessaye";
+                rejouer.addEventListener("click", function () { lancerQuiz(id, banque); });
+                zone.appendChild(rejouer);
+              }
+            });
+            bloc.appendChild(b);
+          });
+          zone.appendChild(bloc);
+        });
+      }
+
+      function lancerTousLesQuiz() {
+        Object.keys(banques).forEach(function (id) { lancerQuiz(id, banques[id]); });
+      }
+
+      var dico = [
+        ["Nombre", "du latin « numerus » qui signifie « quantité »", "un concept qui permet de compter, de mesurer et de comparer", "c'est la base de toutes les mathématiques : on calcule, on compare, on résout"],
+        ["Entier naturel (ℕ)", "du latin « integer » = intact, entier", "un nombre entier positif ou nul : 0, 1, 2, 3…", "sert à compter des objets, des effectifs, des répétitions"],
+        ["Entier relatif (ℤ)", "de l'allemand « Zahlen » = nombres", "un entier positif ou négatif : −3, −1, 0, 4…", "sert à exprimer dettes, températures, altitudes sous le zéro"],
+        ["Nombre décimal", "du latin « decimus » = dixième", "un nombre qui s'écrit avec un nombre fini de chiffres après la virgule", "sert pour l'argent, les mesures : 3,75 € ; 1,5 m"],
+        ["Nombre rationnel (ℚ)", "du latin « ratio » = fraction, raison", "un nombre qui peut s'écrire comme un quotient de deux entiers", "sert à exprimer des partages : 1/2, 3/4 d'une pizza"],
+        ["Nombre irrationnel", "du grec « a-logos » = sans raison, sans rapport", "un réel qui ne peut pas s'écrire comme une fraction", "√2, π : apparaissent en géométrie (diagonale, cercle)"],
+        ["Nombre réel (ℝ)", "du latin « realis » = qui existe vraiment", "tout nombre de la droite graduée, rationnel ou irrationnel", "sert à mesurer continûment : longueurs, temps, températures"],
+        ["Fraction", "du latin « fractio » = action de briser", "un quotient de deux entiers écrit a/b", "sert à décrire des parts, des proportions, des échelles"],
+        ["Numérateur", "du latin « numerator » = qui donne le nombre", "le nombre du haut d'une fraction : dans 3/5 c'est 3", "indique combien de parts on prend"],
+        ["Dénominateur", "du latin « denominare » = nommer", "le nombre du bas d'une fraction : dans 3/5 c'est 5", "indique en combien de parts on a divisé le tout ; on ne divise jamais par 0"],
+        ["Opposé", "du latin « oppositus » = placé contre", "le nombre qui, ajouté à x, donne 0 : l'opposé de 5 est −5", "sert pour les soustractions et les symétries sur la droite des nombres"],
+        ["Inverse", "du latin « inversus » = retourné", "le nombre qui, multiplié par x, donne 1 : l'inverse de 2 est 1/2", "sert pour les divisions : diviser par 2, c'est multiplier par 1/2"],
+        ["Multiple", "du latin « multi » = nombreux", "un nombre obtenu en multipliant un entier par un autre : 12 est multiple de 3", "sert à comparer des fractions et résoudre des problèmes de répétition"],
+        ["Diviseur", "du latin « dividere » = partager", "un nombre qui divise un autre sans reste : 3 est un diviseur de 12", "sert pour simplifier des fractions et chercher des facteurs communs"],
+        ["Nombre premier", "du latin « primus » = premier", "un entier qui a exactement 2 diviseurs : 1 et lui-même (2, 3, 5, 7, 11…)", "ce sont les « briques » de tous les nombres, utilisées en cryptographie"],
+        ["Pair / Impair", "du latin « par » = égal", "pair : divisible par 2 (2, 4, 6…) ; impair sinon (1, 3, 5…)", "sert à reconnaître vite des propriétés de divisibilité"],
+        ["Puissance", "du latin « potentia » = force", "l'écriture aⁿ qui répète la multiplication : 2³ = 2 × 2 × 2", "sert à écrire des très grands ou très petits nombres (sciences, unités)"],
+        ["Exposant", "du latin « exponere » = exposer, placer dehors", "le petit nombre en haut qui indique combien de fois on multiplie", "dans 2⁵, l'exposant 5 dit qu'on multiplie 5 fois le nombre 2"],
+        ["Carré", "du latin « quadratum » = rendu carré", "le produit d'un nombre par lui-même : 5² = 25 ; aussi une figure à 4 côtés égaux", "sert pour calculer des aires et dans les identités remarquables"],
+        ["Cube", "du grec « kybos » = dé à jouer", "le produit d'un nombre par lui-même trois fois : 2³ = 8 ; aussi un solide à 6 faces carrées", "sert pour les volumes"],
+        ["Racine carrée", "traduit de l'arabe « jidhr » = racine (la racine produit le carré)", "le nombre positif dont le carré vaut a : √9 = 3", "sert à inverser un carré : longueur d'un côté connaissant l'aire, distances"],
+        ["Somme", "du latin « summa » = total", "le résultat d'une addition", "sert pour totaliser : notes, distances, effectifs"],
+        ["Différence", "du latin « differentia » = écart", "le résultat d'une soustraction", "sert à calculer un écart, une étendue, un reste"],
+        ["Produit", "du latin « productum » = ce qui est produit", "le résultat d'une multiplication", "sert pour les aires, les pourcentages, le produit nul"],
+        ["Quotient", "du latin « quotiens » = combien de fois", "le résultat d'une division", "sert à partager, calculer une moyenne, une probabilité"],
+        ["Terme", "du latin « terminus » = borne, limite", "chaque élément d'une somme ou d'une suite", "dans 3x + 5, les termes sont 3x et 5 ; sert pour réduire une expression"],
+        ["Facteur", "du latin « factor » = celui qui fait", "chaque nombre multiplié dans un produit", "dans 3 × (x + 2), les facteurs sont 3 et (x + 2) ; sert pour factoriser"],
+        ["Coefficient", "du latin « cum » + « efficere » = contribuer à produire", "le nombre qui multiplie une inconnue : dans 5x, le coefficient est 5", "sert pour lire la pente d'une droite, pondérer une moyenne"],
+        ["Développer", "du latin « developpa » = dérouler", "transformer un produit en somme avec la distributivité", "sert pour réduire et résoudre : 3(x + 5) = 3x + 15"],
+        ["Factoriser", "du latin « factor » = facteur", "écrire une somme sous forme d'un produit", "sert pour résoudre des équations produit nul et simplifier"],
+        ["Distributivité", "du latin « distribuere » = répartir", "la propriété k(a + b) = ka + kb : on distribue la multiplication", "sert à développer et factoriser toutes les expressions"],
+        ["Identité remarquable", "du latin « identidem » = de la même façon", "une égalité toujours vraie : (a + b)² = a² + 2ab + b², etc.", "sert à développer ou factoriser vite, sans erreur"],
+        ["Réduire", "du latin « reducere » = ramener", "regrouper les termes semblables d'une expression", "sert à obtenir une expression la plus simple possible : 3x + 2x = 5x"],
+        ["Équation", "du latin « aequatio » = mise en égalité", "une égalité contenant une inconnue : 2x − 6 = 0", "sert à trouver une valeur qui rend l'égalité vraie : ici x = 3"],
+        ["Inconnue", "du latin « incognitus » = non connu", "la lettre dont on cherche la valeur, souvent x", "le x d'une équation : résoudre, c'est découvrir sa valeur"],
+        ["Solution", "du latin « solvere » = délier, résoudre", "une valeur qui rend l'égalité ou l'inégalité vraie", "les solutions sont la réponse finale d'une équation"],
+        ["Résoudre", "du latin « solvere » = dénouer", "trouver toutes les solutions d'une équation ou d'un problème", "c'est le but de tout le calcul algébrique"],
+        ["Inéquation", "du préfixe « in- » + équation", "une inégalité avec une inconnue : −2x + 4 < 6", "sert pour les seuils : budget minimum, note suffisante"],
+        ["Inégalité", "du latin « in- » + « aequalis » = pas égal", "une relation d'ordre entre deux nombres : 3 < 5", "sert pour comparer et encadrer des valeurs"],
+        ["Intervalle", "du latin « inter-vallum » = entre les remparts", "un ensemble de réels compris entre deux bornes : [2 ; 5[", "sert à écrire des solutions d'inéquations et des domaines de définition"],
+        ["Borne", "du latin « bodina » = limite de terrain", "une valeur qui délimite un intervalle, incluse [ ou exclue ]", "sert à préciser si la valeur limite compte ou non"],
+        ["Infini", "du latin « in-finis » = sans fin", "le symbole ∞ désigne quelque chose sans limite", "sert dans les intervalles ]−∞ ; +∞[ et pour décrire le comportement des courbes"],
+        ["Fonction", "du latin « functio » = accomplissement", "un processus qui associe à chaque x un unique f(x)", "sert à décrire une dépendance : prix selon la quantité, hauteur selon le temps"],
+        ["Image", "du latin « imago » = copie, portrait", "le nombre f(x) obtenu à partir de x", "un nombre a une seule image ; on lit les images sur l'axe vertical"],
+        ["Antécédent", "du latin « antecedere » = aller devant", "un nombre x dont l'image est f(x)", "un nombre peut avoir plusieurs antécédents ; on les lit sur l'axe horizontal"],
+        ["Variable", "du latin « variabilis » = changeant", "une quantité qui peut prendre plusieurs valeurs", "le x d'un problème : il varie, c'est pourquoi on étudie une fonction"],
+        ["Croissante", "du latin « crescere » = grandir", "une fonction qui augmente quand x augmente", "sert à décrire les variations : f(x) = 2x est croissante"],
+        ["Décroissante", "du latin « de- » + « crescere »", "une fonction qui diminue quand x augmente", "f(x) = −x + 1 est décroissante ; utile pour les tableaux de variations"],
+        ["Maximum", "du latin « maximus » = le plus grand", "la plus grande valeur atteinte par f(x)", "sert pour les optimisations : profit maximal, hauteur maximale"],
+        ["Minimum", "du latin « minimus » = le plus petit", "la plus petite valeur atteinte par f(x)", "sert pour les coûts minimaux, les distances les plus courtes"],
+        ["Coefficient directeur", "aussi appelé pente", "le nombre a dans f(x) = ax + b : combien on monte pour 1 à droite", "sert à lire l'inclinaison d'une droite : a = 2 monte fort, a = −1 descend"],
+        ["Ordonnée à l'origine", "de « ordonnée » et « origine » du repère", "le nombre b dans f(x) = ax + b : valeur de f(0)", "sert à savoir où la droite coupe l'axe vertical : point de départ"],
+        ["Affine", "du latin « affinis » = voisin, lié", "une fonction de la forme f(x) = ax + b", "les situations à prix fixe + prix par unité sont affines"],
+        ["Carré (fonction)", "voir « carré »", "la fonction f(x) = x², dont la courbe est une parabole", "sert pour les aires et les mouvements (chute libre)"],
+        ["Inverse (fonction)", "voir « inverse »", "la fonction f(x) = 1/x, dont la courbe est une hyperbole", "sert pour les situations de proportionnalité inverse : vitesse et durée"],
+        ["Parabole", "du grec « parabole » = comparaison, jet à côté", "la courbe de la fonction carré, en forme de U", "trajectoire d'un ballon, antennes paraboliques"],
+        ["Hyperbole", "du grec « hyperbole » = excès", "la courbe de la fonction inverse, deux branches", "sert pour les situations « plus vite, donc moins longtemps »"],
+        ["Courbe", "du latin « curvus » = plié", "la représentation graphique d'une fonction", "sert à visualiser et lire images, antécédents, variations"],
+        ["Abscisse", "du latin « abscindere » = couper", "la coordonnée horizontale d'un point", "l'axe des abscisses : on y lit les antécédents et le temps"],
+        ["Ordonnée", "du latin « ordinare » = ranger", "la coordonnée verticale d'un point", "l'axe des ordonnées : on y lit les images et les valeurs"],
+        ["Repère", "du latin « repère » = marque de référence", "un système d'axes pour placer des points : O, les axes, l'unité", "sert à traduire la géométrie en nombres et les fonctions en courbes"],
+        ["Coordonnées", "du latin « co- » + « ordinare »", "le couple (x ; y) qui localise un point", "sert pour calculer milieux, distances, vecteurs"],
+        ["Origine", "du latin « origo » = source", "le point O de croisement des axes, de coordonnées (0 ; 0)", "sert de point de départ pour toutes les mesures du repère"],
+        ["Point", "du latin « punctum » = piqûre", "un lieu précis du plan, sans dimension", "l'élément de base de toute figure géométrique"],
+        ["Segment", "du latin « segmentum » = morceau coupé", "une portion de droite entre deux points [AB]", "sert pour les côtés de figures et les distances"],
+        ["Droite", "du latin « directum » = dirigé tout droit", "une ligne illimitée, la plus courte entre deux points", "sert pour les courbes de fonctions affines et les alignements"],
+        ["Demi-droite", "voir « droite »", "une droite limitée d'un seul côté, notée [AB)", "sert pour les angles et les rayons"],
+        ["Milieu", "du latin « medius » = au milieu", "le point équidistant des deux extrémités d'un segment", "sert pour les médianes, les symétries, la formule I((xA+xB)/2 ; …)"],
+        ["Médiatrice", "du latin « medius » + «atrix » (celle qui coupe en deux)", "la droite perpendiculaire à un segment qui passe par son milieu", "sert pour trouver le centre d'un cercle passant par 3 points"],
+        ["Bissectrice", "du latin « bi- » + « secare » = couper en deux", "la demi-droite qui partage un angle en deux angles égaux", "sert pour construire des angles précis et le centre du cercle inscrit"],
+        ["Angle", "du grec « agkos » = courbure", "l'ouverture entre deux demi-droites de même origine, en degrés", "sert en trigonométrie, construction, navigation"],
+        ["Degré", "du latin « gradus » = marche, degré", "l'unité d'angle : un tour complet = 360°", "sert pour mesurer les angles : angle droit = 90°"],
+        ["Périmètre", "du grec « peri » = autour + « metron » = mesure", "la longueur du tour d'une figure", "sert pour une clôture, un tour de piste : P = 2(L + l)"],
+        ["Aire", "du latin « area » = surface plane", "la mesure de la surface d'une figure, en unités carrées", "sert pour une pièce à carreler : A = L × l pour un rectangle"],
+        ["Volume", "du latin « volumen » = ce qui roule, contient", "la mesure de l'espace occupé par un solide, en unités cubiques", "sert pour les capacités : V = côté³ pour un cube"],
+        ["Triangle", "du grec « tri » + « angle » = trois angles", "un polygone à 3 côtés", "la figure la plus rigide : sert en construction et pour Pythagore, Thalès"],
+        ["Triangle rectangle", "voir « triangle » et « rectangle »", "un triangle avec un angle droit", "toute la trigonométrie s'y applique : cos, sin, tan"],
+        ["Hypoténuse", "du grec « hypoteinousa » = qui s'étend dessous", "le côté opposé à l'angle droit, le plus long", "sert dans Pythagore : BC² = AB² + AC²"],
+        ["Quadrilatère", "du latin « quattuor » + « latus » = quatre côtés", "un polygone à 4 côtés", "carré, rectangle, losange, parallélogramme : les figures du plan"],
+        ["Parallélogramme", "du grec « parallelos » + « gramma » = lignes parallèles", "un quadrilatère aux côtés opposés parallèles", "sa propriété clé : les diagonales se coupent en leur milieu"],
+        ["Rectangle", "du latin « rectus » + « angulus » = angle droit", "un quadrilatère à 4 angles droits", "servir pour les aires : A = L × l"],
+        ["Losange", "du latin « lausonius » (pierre)", "un quadrilatère aux 4 côtés de même longueur", "ses diagonales sont perpendiculaires et se coupent au milieu"],
+        ["Cercle", "du latin « circulus » = petit anneau", "l'ensemble des points à même distance (rayon) d'un centre", "sert pour le disque : A = πr², P = 2πr"],
+        ["Rayon", "du latin « radius » = raie, rayon de roue", "la distance du centre à un point du cercle", "sert pour toutes les formules du cercle et de la sphère"],
+        ["Diamètre", "du grec « dia » = à travers + « metron »", "la distance entre deux points opposés du cercle, d = 2r", "sert pour roues, tuyaux : un tour de cercle ≈ 3,14 × d"],
+        ["Tangente", "du latin « tangere » = toucher", "une droite qui touche une courbe en un seul point", "aussi un rapport trigonométrique : tan = opposé/adjacent"],
+        ["Théorème", "du grec « theorein » = contempler, observer", "un résultat démontré, toujours vrai sous ses conditions", "Pythagore, Thalès : servent à calculer et démontrer"],
+        ["Démonstration", "du latin « demonstrare » = montrer", "un raisonnement logique qui prouve un résultat", "sert à convaincre que quelque chose est toujours vrai, pas seulement parfois"],
+        ["Pythagore", "du grec « Pythagoras », mathématicien du VIe s. av. J.-C.", "théorème : dans un triangle rectangle, BC² = AB² + AC²", "sert à calculer une longueur : 3 et 4 donnent hypoténuse 5"],
+        ["Thalès", "du grec « Thalès », mathématicien du VIe s. av. J.-C.", "théorème des proportions : AM/AB = AN/AC = MN/BC", "sert pour calculer des longueurs inaccessibles (hauteur d'une pyramide)"],
+        ["Cosinus", "du latin « complementi sinus » = sinus du complément", "rapport adjacent/hypoténuse dans un triangle rectangle", "sert à relier un angle et des longueurs : cos(60°) = 0,5"],
+        ["Sinus", "du latin « sinus » = pli, courbe (traduction de l'arabe « jayb »)", "rapport opposé/hypoténuse", "sert pour les hauteurs et pentes vues par un angle"],
+        ["Vecteur", "du latin « vector » = celui qui transporte", "un déplacement : direction, sens, norme", "sert pour les translations, le parallélisme, la physique (forces, vitesses)"],
+        ["Norme", "du latin « norma » = règle, équerre", "la longueur d'un vecteur", "sert à calculer une distance : ‖AB‖ = √(dx² + dy²)"],
+        ["Colinéaire", "du latin « cum » + « linea » = sur la même ligne", "deux vecteurs portés par des droites parallèles ou la même droite", "sert pour prouver un alignement ou un parallélisme"],
+        ["Translation", "du latin « translatio » = passage d'un lieu à l'autre", "glisser une figure sans la tourner ni la déformer", "sert pour les motifs répétés et comprendre l'égalité de vecteurs"],
+        ["Symétrie", "du grec « syn » + « metron » = mesure commune", "transformation qui donne l'image miroir d'une figure", "axe ou point : sert pour les figures régulières et les motifs"],
+        ["Rotation", "du latin « rotare » = tourner", "tourner une figure autour d'un point d'un certain angle", "sert pour les roues, les motifs, les figures invariantes"],
+        ["Statistique", "du latin « status » = état (des choses)", "l'ensemble des méthodes pour résumer des données", "sert pour moyennes, médianes, sondages, études"],
+        ["Moyenne", "du latin « medianus » = qui est au milieu", "la somme des valeurs divisée par leur nombre", "sert pour une note générale, une vitesse moyenne"],
+        ["Médiane (statistique)", "du latin « medianus » = milieu", "la valeur qui coupe la série ordonnée en deux moitiés", "sert pour un salaire « typique » sans être déformé par les extrêmes"],
+        ["Étendue", "du latin « extendere » = étendre", "la différence entre la plus grande et la plus petite valeur", "sert pour mesurer la dispersion d'une série"],
+        ["Quartile", "du latin « quartus » = quatrième", "Q1 et Q3 coupent la série en quarts", "sert pour les box-plots et comparer des séries"],
+        ["Effectif", "du latin « efficiere » = accomplir", "le nombre d'individus ou de répétitions d'une valeur", "sert dans les tableaux et pour les moyennes pondérées"],
+        ["Fréquence", "du latin « frequens » = fréquent, nombreux", "l'effectif divisé par l'effectif total, souvent en pourcentage", "sert à comparer des séries de tailles différentes"],
+        ["Probabilité", "du latin « probare » = prouver, tester", "un nombre entre 0 et 1 qui mesure la chance d'un événement", "sert pour les jeux, la météo, les risques : P = cas favorables / cas possibles"],
+        ["Événement", "du latin « evenire » = se produire", "un résultat ou un ensemble de résultats d'une expérience aléatoire", "« tirer un roi » : on calcule sa probabilité"],
+        ["Aléatoire", "du latin « aleatorius » = de dés (alea)", "qui dépend du hasard", "lancer de dé, tirage de carte : résultats non prévisibles"],
+        ["Équiprobabilité", "du latin « aequalis » + « probabilitas »", "situation où tous les résultats ont la même chance", "dé équilibré, pièce équilibrée : on peut compter les cas"],
+        ["Hasard", "de l'arabe « az-zahr » = le dé", "ce qui se produit sans raison prévisible", "les probabilités quantifient le hasard sans le supprimer"],
+        ["Échantillon", "du latin « ex- » + « cant(h)us » = extrait", "une répétition de n expériences identiques et indépendantes", "sert pour les sondages : interroger une partie pour deviner le tout"],
+        ["Fluctuation", "du latin « fluctuare » = onduler comme une vague", "les variations des fréquences d'un échantillon à l'autre", "sert à savoir si un écart est normal ou suspect"],
+        ["Pourcentage", "du latin « per centum » = par cent", "une fraction écrite sur 100 : 25 % = 25/100", "sert pour les soldes, les taux, les fréquences"],
+        ["Proportionnalité", "du latin « proportio » = rapport égal", "situation où deux grandeurs se multiplient par le même coefficient", "sert pour les recettes, les échelles, les pourcentages"],
+        ["Réciproque", "du latin « reciprocus » = qui revient en arrière", "l'énoncé d'un théorème inversé (si le triangle… alors rectangle)", "la réciproque de Pythagore sert à prouver qu'un triangle est rectangle"]
+      ];
+
+      var champ = document.getElementById("champ-recherche");
+      var zoneRes = document.getElementById("resultats");
+
+      function normaliser(txt) {
+        return txt.toLowerCase()
+          .replace(/[àâä]/g, "a").replace(/[éèêë]/g, "e").replace(/[îï]/g, "i")
+          .replace(/[ôö]/g, "o").replace(/[ûüù]/g, "u").replace(/[ç]/g, "c");
+      }
+
+      function afficherResultats() {
+        var mot = normaliser(champ.value.trim());
+        zoneRes.innerHTML = "";
+        if (mot.length < 2) {
+          zoneRes.classList.remove("visible");
+          return;
+        }
+        var trouves = dico.filter(function (e) {
+          return normaliser(e[0]).indexOf(mot) !== -1 || normaliser(e[2]).indexOf(mot) !== -1;
+        });
+        var aucune = document.createElement("div");
+        aucune.className = "aucun";
+        if (trouves.length === 0) {
+          aucune.textContent = "Aucun mot trouvé pour « " + champ.value + " ». Essaie un autre mot-clé !";
+          zoneRes.appendChild(aucune);
+        } else {
+          trouves.slice(0, 12).forEach(function (e) {
+            var c = document.createElement("div");
+            c.className = "resultat";
+            var h = document.createElement("h4");
+            h.textContent = e[0];
+            c.appendChild(h);
+            var et = document.createElement("p");
+            et.className = "etym";
+            et.textContent = "🧬 Étymologie : " + e[1];
+            c.appendChild(et);
+            var d = document.createElement("p");
+            d.innerHTML = "<strong>Définition :</strong> " + e[2];
+            c.appendChild(d);
+            var u = document.createElement("p");
+            u.className = "servir";
+            u.innerHTML = "<strong>À quoi ça sert :</strong> " + e[3];
+            c.appendChild(u);
+            zoneRes.appendChild(c);
+          });
+          if (trouves.length > 12) {
+            var plus = document.createElement("div");
+            plus.className = "aucun";
+            plus.textContent = "…" + (trouves.length - 12) + " autres résultats : précise ta recherche.";
+            zoneRes.appendChild(plus);
+          }
+        }
+        zoneRes.classList.add("visible");
+      }
+
+      champ.addEventListener("input", afficherResultats);
+      champ.addEventListener("focus", afficherResultats);
+      document.addEventListener("click", function (e) {
+        if (!zoneRes.contains(e.target) && e.target !== champ) zoneRes.classList.remove("visible");
+      });
+
+      lancerTousLesQuiz();
+
+      /* ---------- Mini IA : interactions ---------- */
+      document.getElementById("ia-bouton").addEventListener("click", afficherReponseIA);
+      document.getElementById("ia-question").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") afficherReponseIA();
+      });
+      document.getElementById("ia-chapitres").querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          iaChapitre = b.dataset.ch;
+          document.querySelectorAll("#ia-chapitres button").forEach(function (x) { x.classList.remove("actif"); });
+          b.classList.add("actif");
+        });
+      });
+      document.querySelectorAll(".ia-exemples code").forEach(function (c) {
+        c.addEventListener("click", function () {
+          var zoneIA = document.getElementById("ia-question");
+          zoneIA.value = c.textContent;
+          afficherReponseIA();
+        });
+      });
+    </script>
+  </body>
+</html>
